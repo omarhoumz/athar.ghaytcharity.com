@@ -45,7 +45,7 @@ export function AboutUs() {
 
           <h3 className='mt-6 text-lg font-semibold'>🔗 تابعوا أنشطتنا عبر:</h3>
           <div className='mt-4 flex gap-5'>
-            {navigation.social.map((item) => (
+            {navigation.follow.map((item) => (
               <SmartLink
                 key={item.name}
                 href={item.href}

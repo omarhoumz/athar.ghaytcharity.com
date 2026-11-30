@@ -57,9 +57,8 @@ test('links resolve and external ones open safely', async ({ page }) => {
   )
   const problems = []
   for (const l of links) {
-    // Bare '#' is a known placeholder (social URLs not provided yet).
-    if (l.href === '#') continue
-    if (l.href === '#!') problems.push(`${l.text}: dead '#!' link`)
+    if (l.href === '#' || l.href === '#!')
+      problems.push(`${l.text}: dead '${l.href}' link`)
     else if (l.href.startsWith('#')) {
       const exists = await page.locator(l.href).count()
       if (!exists) problems.push(`${l.text}: ${l.href} has no matching id`)
@@ -81,4 +80,17 @@ test('mobile menu link closes the menu and scrolls to its section', async ({
   await page.getByRole('dialog').getByRole('link', { name: 'من نحن' }).click()
   await expect(page.getByRole('dialog')).toHaveCount(0)
   await expect(page.locator('#about')).toBeInViewport()
+})
+
+test('copy-link button copies the canonical campaign URL', async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  await page.goto('/')
+  await page.getByRole('button', { name: 'انسخ رابط الحملة' }).click()
+  await expect(page.getByRole('status')).toHaveText('تم نسخ الرابط')
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+    'https://athar.ghaytcharity.com/',
+  )
 })

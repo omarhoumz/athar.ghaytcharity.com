@@ -1,6 +1,6 @@
 import { IconMail, IconPhone } from '@tabler/icons-react'
 import { navigation } from './data/navigation'
-import { SmartLink } from '../smart-link'
+import { ShareLinks } from '../share/share-links'
 
 const year = new Date().getFullYear()
 
@@ -66,18 +66,10 @@ export function Footer() {
             <h2 className='text-sm/6 font-semibold text-white'>
               ️ ساهم بنشر الحملة عبر:
             </h2>
-            <div className='mt-6 flex gap-x-6'>
-              {navigation.social.map((item) => (
-                <SmartLink
-                  key={item.name}
-                  href={item.href}
-                  className='text-gray-400 hover:text-gray-300'
-                >
-                  <span className='sr-only'>{item.name}</span>
-                  <item.icon aria-hidden='true' className='size-6' />
-                </SmartLink>
-              ))}
-            </div>
+            <ShareLinks
+              className='mt-6'
+              itemClassName='text-gray-400 hover:text-white'
+            />
           </div>
         </div>
 

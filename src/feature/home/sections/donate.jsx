@@ -1,7 +1,15 @@
-import { IconHeart, IconMessageCircle, IconShare } from '@tabler/icons-react'
+import {
+  IconCheck,
+  IconHeart,
+  IconMessageCircle,
+  IconShare,
+} from '@tabler/icons-react'
+import { useShare } from '../../../components/share/use-share'
 import { cn } from '../../../utils/cn'
 
 export function Donate() {
+  const { share, copied } = useShare()
+
   return (
     <section
       id='donate'
@@ -58,8 +66,12 @@ export function Donate() {
           <Button icon={<IconHeart />} outlined>
             أريد المساهمة بوسيلة أخرى
           </Button>
-          <Button icon={<IconMessageCircle />} outlined>
-            شارك الحملة مع أصدقائك
+          <Button
+            icon={copied ? <IconCheck /> : <IconMessageCircle />}
+            outlined
+            onClick={share}
+          >
+            {copied ? 'تم نسخ الرابط' : 'شارك الحملة مع أصدقائك'}
           </Button>
         </div>
       </div>
