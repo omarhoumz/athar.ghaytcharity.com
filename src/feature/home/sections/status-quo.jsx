@@ -1,6 +1,9 @@
 export function StatusQuo() {
   return (
-    <section className='bg-gradient-to-b from-[#EFF6FF] px-6 py-20 md:px-10 md:py-28'>
+    <section
+      id='status-quo'
+      className='bg-gradient-to-b from-[#EFF6FF] px-6 py-20 md:px-10 md:py-28'
+    >
       <div className='mx-auto grid max-w-6xl gap-4 md:grid-cols-2 md:gap-8'>
         <div>
           <h2 className='text-3xl font-bold'>ما الذي يحدث اليوم؟</h2>

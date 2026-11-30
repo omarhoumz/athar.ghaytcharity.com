@@ -1,6 +1,6 @@
 export function Partners() {
   return (
-    <section className='px-6 py-20 md:px-10 md:py-28'>
+    <section id='partners' className='px-6 py-20 md:px-10 md:py-28'>
       <div className='mx-auto max-w-6xl space-y-12'>
         <div className='flex flex-col items-center gap-4'>
           <div className='rounded-full bg-blue-100 px-4 py-1.5 text-blue-900'>

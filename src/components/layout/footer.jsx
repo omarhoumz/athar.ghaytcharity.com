@@ -1,11 +1,12 @@
 import { IconMail, IconPhone } from '@tabler/icons-react'
 import { navigation } from './data/navigation'
+import { SmartLink } from '../smart-link'
 
 const year = new Date().getFullYear()
 
 export function Footer() {
   return (
-    <footer className='bg-gray-900'>
+    <footer id='contact' className='bg-gray-900'>
       <div className='mx-auto max-w-7xl px-6 pt-20 pb-8 sm:pt-24 lg:px-8 lg:pt-32'>
         <div className='grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8 lg:grid-cols-4'>
           <div>
@@ -23,7 +24,9 @@ export function Footer() {
 
               <div className='flex flex-col items-start gap-2'>
                 <span className='opacity-90'>البريد الإلكتروني:</span>
-                <div>contact@ghayt.org</div>
+                <a href='mailto:contact@ghayt.org' className='hover:text-white'>
+                  contact@ghayt.org
+                </a>
               </div>
             </div>
             <div className='flex items-start gap-2 text-gray-300'>
@@ -31,7 +34,13 @@ export function Footer() {
 
               <div className='flex flex-col items-start gap-2'>
                 <span className='opacity-90'>رقم الهاتف / واتساب:</span>
-                <div dir='auto'>+21251515324</div>
+                <a
+                  href='tel:+21251515324'
+                  dir='ltr'
+                  className='hover:text-white'
+                >
+                  +21251515324
+                </a>
               </div>
             </div>
           </div>
@@ -59,20 +68,20 @@ export function Footer() {
             </h2>
             <div className='mt-6 flex gap-x-6'>
               {navigation.social.map((item) => (
-                <a
+                <SmartLink
                   key={item.name}
                   href={item.href}
                   className='text-gray-400 hover:text-gray-300'
                 >
                   <span className='sr-only'>{item.name}</span>
                   <item.icon aria-hidden='true' className='size-6' />
-                </a>
+                </SmartLink>
               ))}
             </div>
           </div>
         </div>
 
-        <div className='min-h-(--footer-height)grid mt-16 place-items-center border-t border-white/10 pt-8 sm:mt-20 lg:mt-24'>
+        <div className='mt-16 grid min-h-(--footer-height) place-items-center border-t border-white/10 pt-8 sm:mt-20 lg:mt-24'>
           <p className='mt-8 text-center text-sm/6 text-gray-400 md:order-1 md:mt-0'>
             &copy; {year} جمعية غيث الخيرية. جميع الحقوق محفوظة.
           </p>

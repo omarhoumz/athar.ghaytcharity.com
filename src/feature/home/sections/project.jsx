@@ -2,7 +2,10 @@ import { IconDroplets, IconHeart, IconInfoSmall } from '@tabler/icons-react'
 
 export function Project() {
   return (
-    <section className='bg-gradient-to-b to-[#EFF6FF] px-6 py-20 md:px-10 md:py-28'>
+    <section
+      id='project'
+      className='bg-gradient-to-b to-[#EFF6FF] px-6 py-20 md:px-10 md:py-28'
+    >
       <div className='mx-auto grid max-w-6xl gap-4 md:grid-cols-2 md:gap-8'>
         <div className='aspect-square'>
           <img

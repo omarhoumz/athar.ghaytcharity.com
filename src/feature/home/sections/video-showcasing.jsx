@@ -6,7 +6,10 @@ export function VideoShowcasing() {
   const [triggerPlay, setTriggerPlay] = useState(false)
 
   return (
-    <section className='bg-[#EFF6FF] px-6 py-20 md:px-10 md:py-28'>
+    <section
+      id='campaign'
+      className='bg-[#EFF6FF] px-6 py-20 md:px-10 md:py-28'
+    >
       <div className='mx-auto flex max-w-6xl flex-col items-center gap-4'>
         <div className='rounded-full bg-blue-100 px-4 py-1.5 text-blue-900'>
           فيديو الحملة

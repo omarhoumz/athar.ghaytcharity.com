@@ -34,3 +34,13 @@
   font-display: swap;
   src: url('/fonts/lama/LamaSans-Black.woff2') format('woff2');
 }
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

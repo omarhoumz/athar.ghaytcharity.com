@@ -1,9 +1,13 @@
 import { IconDroplets, IconHeart, IconInfoSmall } from '@tabler/icons-react'
 import { navigation } from '../../../components/layout/data/navigation'
+import { SmartLink } from '../../../components/smart-link'
 
 export function AboutUs() {
   return (
-    <section className='bg-gradient-to-b to-[#EFF6FF] px-6 py-20 md:px-10 md:py-28'>
+    <section
+      id='about'
+      className='bg-gradient-to-b to-[#EFF6FF] px-6 py-20 md:px-10 md:py-28'
+    >
       <div className='mx-auto grid max-w-6xl gap-4 md:grid-cols-2 md:gap-8'>
         <div className='aspect-square'>
           <img
@@ -42,14 +46,14 @@ export function AboutUs() {
           <h3 className='mt-6 text-lg font-semibold'>🔗 تابعوا أنشطتنا عبر:</h3>
           <div className='mt-4 flex gap-5'>
             {navigation.social.map((item) => (
-              <a
+              <SmartLink
                 key={item.name}
                 href={item.href}
                 className='text-gray-600 hover:text-blue-950'
               >
                 <span className='sr-only'>{item.name}</span>
                 <item.icon aria-hidden='true' className='size-8' />
-              </a>
+              </SmartLink>
             ))}
           </div>
         </div>

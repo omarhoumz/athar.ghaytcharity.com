@@ -44,3 +44,41 @@ test('no serious accessibility violations', async ({ page }) => {
     .map((v) => `${v.id}: ${v.nodes.length} nodes — ${v.help}`)
   expect(serious).toEqual([])
 })
+
+test('links resolve and external ones open safely', async ({ page }) => {
+  await page.goto('/')
+  const links = await page.$$eval('a[href]', (as) =>
+    as.map((a) => ({
+      text: (a.textContent || a.getAttribute('aria-label') || '').trim(),
+      href: a.getAttribute('href'),
+      target: a.getAttribute('target'),
+      rel: a.getAttribute('rel') || '',
+    })),
+  )
+  const problems = []
+  for (const l of links) {
+    // Bare '#' is a known placeholder (social URLs not provided yet).
+    if (l.href === '#') continue
+    if (l.href === '#!') problems.push(`${l.text}: dead '#!' link`)
+    else if (l.href.startsWith('#')) {
+      const exists = await page.locator(l.href).count()
+      if (!exists) problems.push(`${l.text}: ${l.href} has no matching id`)
+    } else if (/^https?:\/\//.test(l.href)) {
+      if (l.target !== '_blank' || !/\bnoopener\b/.test(l.rel))
+        problems.push(`${l.text}: external ${l.href} lacks target/rel`)
+    } else if (!/^(\/|mailto:|tel:)/.test(l.href))
+      problems.push(`${l.text}: unexpected href ${l.href}`)
+  }
+  expect(problems).toEqual([])
+})
+
+test('mobile menu link closes the menu and scrolls to its section', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Open main menu' }).click()
+  await page.getByRole('dialog').getByRole('link', { name: 'من نحن' }).click()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await expect(page.locator('#about')).toBeInViewport()
+})

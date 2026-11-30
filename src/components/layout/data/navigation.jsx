@@ -1,8 +1,8 @@
 export const navigation = {
   quickLinks: [
-    { name: 'من نحن', href: '#!' },
-    { name: 'شارك الحملة', href: '#!' },
-    { name: 'اتصل بنا', href: '#!' },
+    { name: 'من نحن', href: '#about' },
+    { name: 'شارك الحملة', href: '#campaign' },
+    { name: 'اتصل بنا', href: '#contact' },
   ],
 
   social: [

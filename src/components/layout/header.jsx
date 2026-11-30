@@ -4,15 +4,15 @@ import { useState } from 'react'
 import { cn } from '../../utils/cn'
 
 const navigation = [
-  { name: 'اتصل بنا', href: '#' },
-  { name: 'من نحن', href: '#' },
-  { name: 'المشاريع', href: '#' },
-  { name: 'عن الحملة', href: '#' },
-  { name: 'الرئيسية', href: '#' },
+  { name: 'اتصل بنا', href: '#contact' },
+  { name: 'من نحن', href: '#about' },
+  { name: 'المشاريع', href: '#project' },
+  { name: 'عن الحملة', href: '#campaign' },
+  { name: 'الرئيسية', href: '#top' },
 ]
 
 const companyLogoElement = (
-  <a href='#' className='-m-1.5 p-1.5'>
+  <a href='/' className='-m-1.5 p-1.5'>
     <span className='sr-only'>Athar initiative, مبادرة أثر</span>
     <img
       alt=''
@@ -24,10 +24,11 @@ const companyLogoElement = (
   </a>
 )
 
-export function CtaAction({ className, children = 'تبرع الآن' }) {
+export function CtaAction({ className, children = 'تبرع الآن', ...props }) {
   return (
     <a
-      href='#!'
+      href='#donate'
+      {...props}
       className={cn(
         'rounded-full bg-blue-600 px-6 py-2 text-sm font-semibold text-white shadow-xs hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600',
         className,
@@ -83,7 +84,10 @@ export function Header() {
           <div className='flex items-center gap-x-6'>
             {companyLogoElement}
 
-            <CtaAction className='ms-auto' />
+            <CtaAction
+              className='ms-auto'
+              onClick={() => setMobileMenuOpen(false)}
+            />
 
             <button
               type='button'
@@ -101,6 +105,7 @@ export function Header() {
                   <a
                     key={item.name}
                     href={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
                     className='-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-gray-900 hover:bg-gray-50'
                   >
                     {item.name}
