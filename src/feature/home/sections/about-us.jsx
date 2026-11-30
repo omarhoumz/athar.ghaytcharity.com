@@ -9,6 +9,10 @@ export function AboutUs() {
           <img
             src='/team.webp'
             alt=''
+            width={1056}
+            height={792}
+            loading='lazy'
+            decoding='async'
             className='size-full rounded-2xl object-cover shadow-xl'
           />
         </div>
@@ -18,7 +22,7 @@ export function AboutUs() {
             من نحن
           </div>
 
-          <h3 className='mt-4 text-3xl font-bold'>عن جمعية غيث الخيرية</h3>
+          <h2 className='mt-4 text-3xl font-bold'>عن جمعية غيث الخيرية</h2>
           <p className='mt-4 max-w-prose text-lg text-pretty text-gray-700'>
             جمعية غيث للأعمال الاجتماعية هي مبادرة إنسانية مغربية تسعى إلى تحسين
             واقع العيش في المناطق القروية، من خلال مشاريع مستدامة في مجالات
@@ -35,7 +39,7 @@ export function AboutUs() {
             </blockquote>
           </div>
 
-          <h5 className='mt-6 text-lg font-semibold'>🔗 تابعوا أنشطتنا عبر:</h5>
+          <h3 className='mt-6 text-lg font-semibold'>🔗 تابعوا أنشطتنا عبر:</h3>
           <div className='mt-4 flex gap-5'>
             {navigation.social.map((item) => (
               <a

@@ -9,7 +9,7 @@ export function Footer() {
       <div className='mx-auto max-w-7xl px-6 pt-20 pb-8 sm:pt-24 lg:px-8 lg:pt-32'>
         <div className='grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8 lg:grid-cols-4'>
           <div>
-            <h3 className='text-sm/6 font-semibold text-white'>جمعية غيث</h3>
+            <h2 className='text-sm/6 font-semibold text-white'>جمعية غيث</h2>
             <p className='mt-2 max-w-md text-sm/6 text-pretty text-gray-300'>
               مبادرة إنسانية مغربية تسعى إلى تحسين واقع العيش في المناطق القروية
               من خلال مشاريع مستدامة.
@@ -17,7 +17,7 @@ export function Footer() {
           </div>
 
           <div className='flex flex-col gap-4'>
-            <h3 className='text-sm/6 font-semibold text-white'>تواصل معنا</h3>
+            <h2 className='text-sm/6 font-semibold text-white'>تواصل معنا</h2>
             <div className='flex items-start gap-2 text-gray-300'>
               <IconMail className='h-6 w-4 opacity-70' />
 
@@ -37,7 +37,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className='text-sm/6 font-semibold text-white'>روابط سريعة</h3>
+            <h2 className='text-sm/6 font-semibold text-white'>روابط سريعة</h2>
 
             <ul role='list' className='mt-6 space-y-4'>
               {navigation.quickLinks.map((item) => (
@@ -54,9 +54,9 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className='text-sm/6 font-semibold text-white'>
+            <h2 className='text-sm/6 font-semibold text-white'>
               ️ ساهم بنشر الحملة عبر:
-            </h3>
+            </h2>
             <div className='mt-6 flex gap-x-6'>
               {navigation.social.map((item) => (
                 <a

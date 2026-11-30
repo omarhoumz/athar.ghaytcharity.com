@@ -9,20 +9,52 @@
       Association
     </title>
 
-    <!-- Meta description -->
     <meta
       name="description"
-      content="مبادرة أثر، جمعية غيت الخيرية | Athar Initiative, Ghayt Charity Association"
+      content="مبادرة أثر من جمعية غيث الخيرية: ساهم في حفر بئرين يوفّران مصدراً دائماً للماء لقرى عطشى في جنوب المغرب."
+    />
+    <link rel="canonical" href="https://athar.ghaytcharity.com/" />
+    <meta name="theme-color" content="#2563eb" />
+
+    <!-- Share previews (WhatsApp, Facebook, X) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ar_MA" />
+    <meta property="og:site_name" content="جمعية غيث الخيرية" />
+    <meta property="og:title" content="قطرة تغيّر الحياة | مبادرة أثر" />
+    <meta
+      property="og:description"
+      content="مبادرة أثر من جمعية غيث الخيرية: ساهم في حفر بئرين يوفّران مصدراً دائماً للماء لقرى عطشى في جنوب المغرب."
+    />
+    <meta property="og:url" content="https://athar.ghaytcharity.com/" />
+    <meta property="og:image" content="https://athar.ghaytcharity.com/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Fonts used above the fold; crossorigin is required or the preload is fetched twice -->
+    <link
+      rel="preload"
+      href="/fonts/lama/LamaSans-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/lama/LamaSans-Bold.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
 
-    <!-- Preload fonts -->
-    <link rel="preload" href="/fonts/lama/LamaSans-light.woff2" as="font" />
-    <link rel="preload" href="/fonts/lama/LamaSans-Regular.woff2" as="font" />
-    <link rel="preload" href="/fonts/lama/LamaSans-Bold.woff2" as="font" />
-    <link rel="preload" href="/fonts/lama/LamaSans-Black.woff2" as="font" />
-
-    <!-- Preload hero bg image -->
-    <link rel="preload" href="/hero-bg.jpg" as="image" />
+    <!-- LCP: hero background is a CSS image, so the browser can't discover it early on its own -->
+    <link
+      rel="preload"
+      href="/hero-bg.webp"
+      as="image"
+      type="image/webp"
+      fetchpriority="high"
+    />
   </head>
   <body>
     <div id="root"></div>

@@ -3,7 +3,7 @@ export function StatusQuo() {
     <section className='bg-gradient-to-b from-[#EFF6FF] px-6 py-20 md:px-10 md:py-28'>
       <div className='mx-auto grid max-w-6xl gap-4 md:grid-cols-2 md:gap-8'>
         <div>
-          <h3 className='text-3xl font-bold'>ما الذي يحدث اليوم؟</h3>
+          <h2 className='text-3xl font-bold'>ما الذي يحدث اليوم؟</h2>
           <p className='mt-4 max-w-prose text-lg text-pretty text-gray-700'>
             رغم الأمطار الأخيرة التي أنعشت الأمل في عدة مناطق من المغرب، ما زالت
             عشرات القرى في الجنوب تعاني من العطش اليومي. الآبار الموجودة جافة أو
@@ -15,7 +15,7 @@ export function StatusQuo() {
               ”أحياناً ننتظر المطر لنملأ جِرارنا... لكنه لا يأتي إلا مرة كل
               شهرين.“
             </blockquote>
-            <p className='mt-2 text-sm text-gray-500'>
+            <p className='mt-2 text-sm text-gray-600'>
               <cite>- شهادة من إحدى القرى التي زارتها الجمعية</cite>
             </p>
           </div>
@@ -27,6 +27,10 @@ export function StatusQuo() {
           <img
             src='/dry-land.webp'
             alt=''
+            width={528}
+            height={500}
+            loading='lazy'
+            decoding='async'
             className='size-full rounded-2xl object-cover shadow-xl'
           />
         </div>

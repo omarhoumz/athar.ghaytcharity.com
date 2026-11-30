@@ -1,6 +1,5 @@
 import { IconPlayerPlayFilled } from '@tabler/icons-react'
 import { useState } from 'react'
-import { Helmet } from 'react-helmet'
 import { CtaAction } from '../../../components/layout/header'
 
 export function VideoShowcasing() {
@@ -8,19 +7,13 @@ export function VideoShowcasing() {
 
   return (
     <section className='bg-[#EFF6FF] px-6 py-20 md:px-10 md:py-28'>
-      <Helmet>
-        {/* Preload video & thumbnail image */}
-        <link rel='preload' href='/flower.webm' as='video' />
-        <link rel='preload' href='/video-thumb.webp' as='image' />
-      </Helmet>
-
       <div className='mx-auto flex max-w-6xl flex-col items-center gap-4'>
         <div className='rounded-full bg-blue-100 px-4 py-1.5 text-blue-900'>
           فيديو الحملة
         </div>
-        <h3 className='text-center text-4xl font-bold text-gray-800'>
+        <h2 className='text-center text-4xl font-bold text-gray-800'>
           شاهد الرحلة... و استشعر الحاجة
-        </h3>
+        </h2>
         <p className='max-w-2xl text-center text-lg text-pretty text-gray-600'>
           في هذا الفيديو، تأخذنا جمعية غيث في جولة حقيقية إلى عمق المعاناة. من
           الطريق الطويل نحو القرى، إلى الآبار التي لا تكفي… ومن صوت الواقع، تولد
@@ -31,15 +24,21 @@ export function VideoShowcasing() {
           {triggerPlay ? (
             <video
               src='/flower.webm'
+              poster='/video-thumb.webp'
               className='size-full rounded-2xl object-cover shadow'
               controls
               autoPlay
             />
           ) : (
             <div className='relative isolate grid size-full place-items-center bg-gray-600'>
-              <div
-                className='absolute inset-0 bg-[url("/video-thumb.webp")] bg-cover bg-no-repeat opacity-85'
-                aria-hidden
+              <img
+                src='/video-thumb.webp'
+                alt=''
+                width={977}
+                height={549}
+                loading='lazy'
+                decoding='async'
+                className='absolute inset-0 size-full object-cover opacity-85'
               />
               <button
                 onClick={() => setTriggerPlay(true)}

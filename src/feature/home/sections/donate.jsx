@@ -9,9 +9,9 @@ export function Donate() {
           <div className='rounded-full bg-blue-100 px-4 py-1.5 text-blue-900'>
             تبرع الآن
           </div>
-          <h3 className='text-center text-4xl font-bold text-gray-800'>
+          <h2 className='text-center text-4xl font-bold text-gray-800'>
             حان الوقت لنحدث الفرق
-          </h3>
+          </h2>
           <p className='max-w-2xl text-center text-lg text-pretty text-gray-600'>
             كل درهم تقدمه، يقربنا من أول نقطة ماء… ساهم اليوم في تمويل حفر بئرين
             سينهيان معاناة عشرات العائلات في الجنوب. لا نحتاج لمعجزات، فقط إلى
@@ -21,9 +21,9 @@ export function Donate() {
 
         <div className='relative isolate flex w-full flex-col gap-6 overflow-clip rounded-xl bg-white p-9 shadow-md'>
           <div className='absolute start-0 top-0 h-1 w-full bg-gradient-to-r from-[#22D3EE] to-[#2563EB]'></div>
-          <h4 className='text-2xl font-bold text-gray-800'>
+          <h3 className='text-2xl font-bold text-gray-800'>
             معلومات التحويل البنكي:
-          </h4>
+          </h3>
 
           <div className='space-y-4'>
             {[

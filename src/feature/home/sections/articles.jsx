@@ -6,9 +6,9 @@ export function Articles() {
           <div className='rounded-full bg-blue-100 px-4 py-1.5 text-blue-900'>
             تأثير مشروعنا
           </div>
-          <h3 className='text-center text-4xl font-bold text-gray-800'>
+          <h2 className='text-center text-4xl font-bold text-gray-800'>
             كيف يمكن لبئرٍ واحد أن يغيّر كل شيء؟
-          </h3>
+          </h2>
           <p className='max-w-2xl text-center text-lg text-pretty text-gray-600'>
             عندما نوفر مصدرًا مستدامًا للماء، فإننا نغيّر حياة الناس بالكامل –
             من الصحة إلى التعليم إلى كرامة العيش.
@@ -41,10 +41,18 @@ export function Articles() {
                 key={index}
                 className='mx-auto max-w-sm overflow-clip rounded-xl bg-white shadow'
               >
-                <img src={image} alt='' className='h-48 w-full object-cover' />
+                <img
+                  src={image}
+                  alt=''
+                  width={373}
+                  height={192}
+                  loading='lazy'
+                  decoding='async'
+                  className='h-48 w-full object-cover'
+                />
 
                 <div className='p-4'>
-                  <h5 className='text-xl font-bold text-gray-800'>{title}</h5>
+                  <h3 className='text-xl font-bold text-gray-800'>{title}</h3>
                   <p className='mt-2 text-pretty text-gray-600'>
                     {description}
                   </p>

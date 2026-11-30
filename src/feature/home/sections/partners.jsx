@@ -6,9 +6,9 @@ export function Partners() {
           <div className='rounded-full bg-blue-100 px-4 py-1.5 text-blue-900'>
             شركائنا
           </div>
-          <h3 className='text-center text-4xl font-bold text-gray-800'>
+          <h2 className='text-center text-4xl font-bold text-gray-800'>
             أصدقائنا وشركائنا
-          </h3>
+          </h2>
           <p className='max-w-2xl text-center text-lg text-pretty text-gray-600'>
             انهم يثقون بنا
           </p>
@@ -23,19 +23,19 @@ export function Partners() {
           >
             {[
               {
-                src: './logo/dar-shabab.png',
+                src: '/logo/dar-shabab.webp',
                 alt: 'Maison des Jeunes',
               },
               {
-                src: './logo/dhl.jpg',
+                src: '/logo/dhl.webp',
                 alt: 'DHL',
               },
               {
-                src: './logo/nadi-tawasol.jpg',
+                src: '/logo/nadi-tawasol.webp',
                 alt: 'Nadi Tawasol',
               },
               {
-                src: './logo/warid.png',
+                src: '/logo/warid.webp',
                 alt: 'Warid',
               },
             ].map(({ src, alt }, index) => {
@@ -49,6 +49,8 @@ export function Partners() {
                     src={src}
                     width={144}
                     height={144}
+                    loading='lazy'
+                    decoding='async'
                     className='col-span-2 max-h-36 w-full object-contain lg:col-span-1'
                   />
                 </div>

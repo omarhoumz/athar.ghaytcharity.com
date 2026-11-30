@@ -8,19 +8,23 @@ export function Project() {
           <img
             src='/well.webp'
             alt=''
+            width={528}
+            height={500}
+            loading='lazy'
+            decoding='async'
             className='size-full rounded-2xl object-cover shadow-xl'
           />
         </div>
 
         <div>
-          <h3 className='text-3xl font-bold'>ما الذي نسعى لتحقيقه؟</h3>
+          <h2 className='text-3xl font-bold'>ما الذي نسعى لتحقيقه؟</h2>
           <p className='mt-4 max-w-prose text-lg text-pretty text-gray-700'>
             من خلال هذه الحملة، نهدف إلى جمع 300,000 درهم لحفر بئرين عميقين في
             منطقتين زارتهم جمعية غيث، حيث يعيش السكان في ظروف صعبة بسبب غياب
             مصدر دائم للماء.
           </p>
 
-          <h4 className='mt-6 text-xl font-bold'>لماذا الآن؟</h4>
+          <h3 className='mt-6 text-xl font-bold'>لماذا الآن؟</h3>
           <ul role='list' className='mt-3 space-y-4'>
             {[
               {
@@ -54,7 +58,7 @@ export function Project() {
             })}
           </ul>
 
-          <h4 className='mt-6 text-xl font-bold'>هدفنا؟</h4>
+          <h3 className='mt-6 text-xl font-bold'>هدفنا؟</h3>
           <p className='mt-3 max-w-prose text-lg text-pretty text-gray-700'>
             أن نوفر للقرى المتضررة مصدرًا مستدامًا وآمنًا للماء الصالح للشرب،
             يغيّر حياتهم من جذورها، ويمنحهم كرام العيش.
