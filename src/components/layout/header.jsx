@@ -3,12 +3,13 @@ import { IconMenu3, IconX } from '@tabler/icons-react'
 import { useState } from 'react'
 import { cn } from '../../utils/cn'
 
+// Reading order: in RTL the first item renders on the right.
 const navigation = [
-  { name: 'اتصل بنا', href: '#contact' },
-  { name: 'من نحن', href: '#about' },
-  { name: 'المشاريع', href: '#project' },
-  { name: 'عن الحملة', href: '#campaign' },
   { name: 'الرئيسية', href: '#top' },
+  { name: 'عن الحملة', href: '#campaign' },
+  { name: 'المشاريع', href: '#project' },
+  { name: 'من نحن', href: '#about' },
+  { name: 'اتصل بنا', href: '#contact' },
 ]
 
 const companyLogoElement = (
