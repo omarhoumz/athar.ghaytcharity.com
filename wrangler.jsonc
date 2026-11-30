@@ -1,7 +1,16 @@
-// Cloudflare Pages config. Build command (yarn build) is set in the dashboard;
-// Node version comes from .nvmrc.
+// Cloudflare Worker serving the static build (Workers Builds runs `yarn build`,
+// then `npx wrangler deploy`). No Worker script: assets only.
+// https://developers.cloudflare.com/workers/static-assets/
 {
+  "$schema": "node_modules/wrangler/config-schema.json",
   "name": "athar-ghaytcharity",
   "compatibility_date": "2026-11-30",
-  "pages_build_output_dir": "./dist",
+  "assets": {
+    "directory": "./dist",
+    // Single page: unknown paths get a real 404, not index.html. A silent
+    // index.html fallback is what hid the broken font URLs before.
+    "not_found_handling": "none",
+  },
+  // Preview URLs for non-production branches (staging).
+  "preview_urls": true,
 }
