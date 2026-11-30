@@ -1,0 +1,4 @@
+# Node version comes from .nvmrc.
+[build]
+  command = "yarn build"
+  publish = "dist"
