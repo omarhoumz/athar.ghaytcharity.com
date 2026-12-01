@@ -1,3 +1,4 @@
+import { IconMapPinCheck } from '@tabler/icons-react'
 import { CtaAction } from '../../../components/layout/header'
 import { campaign, drillingCost, well } from '../../../data/campaign'
 import { useLocale } from '../../../i18n/locale-context'
@@ -51,7 +52,20 @@ export function Costs() {
         </div>
 
         <div className='grid items-center gap-10 md:grid-cols-2'>
-          <WellDiagram label={c.diagramLabel} depthLabel={c.depth} dir={dir} />
+          <div>
+            <WellDiagram
+              label={c.diagramLabel}
+              depthLabel={c.depth}
+              dir={dir}
+            />
+            <p className='mx-auto mt-4 flex max-w-lg items-start gap-2 text-sm text-pretty text-gray-600'>
+              <IconMapPinCheck
+                aria-hidden='true'
+                className='mt-0.5 size-5 shrink-0 text-blue-600'
+              />
+              {c.siting}
+            </p>
+          </div>
 
           <div className='space-y-6'>
             <ol className='space-y-3'>

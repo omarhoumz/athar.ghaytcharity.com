@@ -25,7 +25,7 @@ export default {
 
   hero: {
     title: 'A drop that changes lives',
-    text: 'In the village of Toughza, in the province of Zagora, families wait a day or two to fill their jerrycans from a well that isn’t enough. Help us drill a new well that gives them a lasting source of water.',
+    text: 'In the village of Toughza, in the province of Zagora, families can wait up to two or three days to fill their jerrycans from a well that isn’t enough. Help us drill a new well that gives them a lasting source of water.',
     cta: 'Donate now',
   },
 
@@ -44,7 +44,7 @@ export default {
 
   status: {
     title: 'What’s happening today?',
-    text: 'In Toughza, a village in the commune of Tamezmoute (Zagora province) visited by Athar Initiative volunteers, 120 families depend on a single well with a weak flow. Its pump runs only once a day, for forty minutes. Dozens of 5-litre jerrycans line up at the water point for each family, and a family can wait a day or two for its turn.',
+    text: 'In Toughza, a village in the commune of Tamezmoute (Zagora province) visited by Athar Initiative volunteers, 120 families depend on a single well with a weak flow, and the water point is far from it. In autumn and winter its pump runs only 40 minutes a day; in summer it runs 40 minutes, then stops for up to two or three days. Each family can fill only 10 five-litre jerrycans a day (50 litres), and may wait up to two or three days for its turn.',
     quote:
       '“There are dozens of jerrycans for every family, every home… they wait from one day up to two days.”',
     cite: '— An Athar Initiative volunteer during the visit (translated from Darija)',
@@ -58,7 +58,7 @@ export default {
     text: 'With this campaign we want to drill a new deep well in Toughza, to take the pressure off the existing one and give the village a lasting, sufficient source of water.',
     whyTitle: 'Why now?',
     why: [
-      'Because the existing well isn’t enough, and families wait a day or two for their turn',
+      'Because the existing well isn’t enough, and families can wait up to two or three days for their turn',
       'Because the villagers are ready to help make the project work',
       'Because every delay means the hardship goes on',
     ],
@@ -74,6 +74,8 @@ export default {
     text: 'The solar panels and the water tank are already in the village. Your donations pay for what’s missing: the drilling, the pump and the pipes. The rest goes to food baskets.',
     diagramLabel:
       'Diagram of the well: a borehole 260 metres deep down to the groundwater, a pump at the bottom, and pipes carrying water to the existing tank and on to the village sqayas, powered by the existing solar panels.',
+    siting:
+      'The drilling spot was chosen by a technician using modern instruments and hydrogeological data, then confirmed with the traditional method.',
     depth: '260 m',
     items: {
       drilling: 'Drilling the well',

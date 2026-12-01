@@ -26,7 +26,7 @@ export default {
 
   hero: {
     title: 'Une goutte qui change des vies',
-    text: 'Au douar de Toughza, dans la province de Zagora, les familles attendent un ou deux jours pour remplir leurs bidons à un puits qui ne suffit pas. Aidez-nous à creuser un nouveau puits, source d’eau durable.',
+    text: 'Au douar de Toughza, dans la province de Zagora, les familles peuvent attendre jusqu’à deux ou trois jours pour remplir leurs bidons à un puits qui ne suffit pas. Aidez-nous à creuser un nouveau puits, source d’eau durable.',
     cta: 'Faire un don',
   },
 
@@ -50,7 +50,7 @@ export default {
 
   status: {
     title: 'Que se passe-t-il aujourd’hui ?',
-    text: 'À Toughza, un douar de la commune de Tamezmoute (province de Zagora) visité par les bénévoles de l’Initiative Athar, 120 familles dépendent d’un seul puits au débit faible. Sa pompe ne fonctionne qu’une fois par jour, pendant quarante minutes. Des dizaines de bidons de 5 litres s’alignent au point d’eau pour chaque famille, qui peut attendre un ou deux jours avant son tour.',
+    text: 'À Toughza, un douar de la commune de Tamezmoute (province de Zagora) visité par les bénévoles de l’Initiative Athar, 120 familles dépendent d’un seul puits au débit faible, et le point d’eau en est éloigné. En automne et en hiver, sa pompe ne fonctionne que 40 minutes par jour ; en été, 40 minutes, puis elle s’arrête jusqu’à deux ou trois jours. Chaque famille ne peut remplir que 10 bidons de 5 litres par jour (50 litres), et peut attendre jusqu’à deux ou trois jours son tour.',
     quote:
       '« Il y a des dizaines de bidons pour chaque famille, chaque foyer… ils attendent d’un jour jusqu’à deux jours. »',
     cite: '— Un bénévole de l’Initiative Athar pendant la visite (traduit de la darija)',
@@ -64,7 +64,7 @@ export default {
     text: 'Avec cette campagne, nous voulons creuser un nouveau puits profond à Toughza, pour soulager le puits actuel et offrir au douar une source d’eau durable et suffisante.',
     whyTitle: 'Pourquoi maintenant ?',
     why: [
-      'Parce que le puits actuel ne suffit pas, et que les familles attendent un ou deux jours leur tour',
+      'Parce que le puits actuel ne suffit pas, et que les familles peuvent attendre jusqu’à deux ou trois jours leur tour',
       'Parce que les habitants sont prêts à contribuer à la réussite du projet',
       'Parce que chaque retard prolonge la souffrance',
     ],
@@ -80,6 +80,8 @@ export default {
     text: 'Les panneaux solaires et le réservoir existent déjà au douar. Vos dons financent ce qui manque : le forage, la pompe et les tuyaux. Le reste va à des paniers alimentaires.',
     diagramLabel:
       'Schéma du puits : un forage de 260 mètres jusqu’à la nappe, une pompe au fond, et des tuyaux qui mènent l’eau vers le réservoir existant puis vers les sqayas du douar, grâce aux panneaux solaires existants.',
+    siting:
+      'L’emplacement du forage a été choisi par un technicien à l’aide d’instruments modernes et de données hydrogéologiques, puis confirmé par la méthode traditionnelle.',
     depth: '260 m',
     items: {
       drilling: 'Forage du puits',
