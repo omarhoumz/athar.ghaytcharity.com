@@ -11,7 +11,7 @@ import {
 export const shareUrl = 'https://athar.ghaytcharity.com/'
 export const shareTitle = 'قطرة تغيّر الحياة | مبادرة أثر'
 export const shareText =
-  'ساهم معنا في حفر بئرين يوفّران مصدراً دائماً للماء لقرى عطشى في جنوب المغرب.'
+  'ساهم معنا في حفر بئر جديد يوفّر مصدراً دائماً للماء لدوار توغزة بإقليم زاكورة.'
 
 const url = encodeURIComponent(shareUrl)
 const text = encodeURIComponent(shareText)

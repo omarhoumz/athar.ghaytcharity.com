@@ -22,16 +22,17 @@ export function Project() {
         <div>
           <h2 className='text-3xl font-bold'>ما الذي نسعى لتحقيقه؟</h2>
           <p className='mt-4 max-w-prose text-lg text-pretty text-gray-700'>
-            من خلال هذه الحملة، نهدف إلى جمع 300,000 درهم لحفر بئرين عميقين في
-            منطقتين زارتهم جمعية غيث، حيث يعيش السكان في ظروف صعبة بسبب غياب
-            مصدر دائم للماء.
+            من خلال هذه الحملة، نهدف إلى جمع 300,000 درهم لحفر بئر عميق جديد في
+            دوار توغزة، حتى يخفّ الضغط على البئر الحالي ويصبح للسكان مصدر دائم
+            وكافٍ للماء.
           </p>
 
           <h3 className='mt-6 text-xl font-bold'>لماذا الآن؟</h3>
           <ul role='list' className='mt-3 space-y-4'>
             {[
               {
-                label: 'لأن الأمطار الأخيرة رفعت منسوب المياه الجوفية',
+                label:
+                  'لأن البئر الحالي لا يكفي، والعائلات تنتظر دورها يوماً أو يومين',
                 icon: (
                   <IconDroplets className='size-10 rounded-full bg-blue-50 p-2 text-blue-500' />
                 ),

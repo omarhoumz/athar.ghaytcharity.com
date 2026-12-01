@@ -102,5 +102,5 @@ test('campaign video plays after tapping play', async ({ page }) => {
   await expect
     .poll(() => video.evaluate((v) => v.readyState >= 2 && !v.error))
     .toBe(true)
-  expect(await video.evaluate((v) => Math.round(v.duration))).toBe(70)
+  expect(await video.evaluate((v) => Math.round(v.duration))).toBe(65)
 })
