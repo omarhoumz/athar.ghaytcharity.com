@@ -11,6 +11,9 @@
     // index.html fallback is what hid the broken font URLs before.
     "not_found_handling": "none",
   },
-  // Preview URLs for non-production branches (staging).
+  // Preview URLs for non-production branches (staging). `wrangler preview`
+  // (Workers Builds' preview command) refuses to run without a `previews` block.
+  // https://developers.cloudflare.com/workers/previews/configuration/
   "preview_urls": true,
+  "previews": {},
 }
