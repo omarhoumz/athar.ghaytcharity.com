@@ -203,3 +203,25 @@ test('first Tab reaches a skip link that jumps to the content', async ({
   await skip.press('Enter')
   await expect(page).toHaveURL(/#main$/)
 })
+
+test('hero keeps the same height in every language, so its image does not rescale', async ({
+  page,
+}) => {
+  for (const viewport of [
+    { width: 1280, height: 800 },
+    { width: 390, height: 844 },
+  ]) {
+    await page.setViewportSize(viewport)
+    const heights = []
+    for (const home of HOMES) {
+      await page.goto(home.path)
+      heights.push(
+        await page.locator('#top').evaluate((e) => Math.round(e.offsetHeight)),
+      )
+    }
+    expect(
+      new Set(heights).size,
+      `${viewport.width}px: ${heights.join(', ')}`,
+    ).toBe(1)
+  }
+})

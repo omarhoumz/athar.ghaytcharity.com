@@ -1,5 +1,6 @@
-import { IconArrowLeft } from '@tabler/icons-react'
+import { IconArrowLeft, IconExternalLink } from '@tabler/icons-react'
 import { LayoutDefault } from '../../components/layout/layout-default'
+import { SmartLink } from '../../components/smart-link'
 import { useLocale } from '../../i18n/locale-context'
 
 // PRE-RELEASE: legal details, team and past projects come from the association.
@@ -26,21 +27,40 @@ export function AboutPage() {
   return (
     <LayoutDefault>
       <section className='bg-gradient-to-b from-[#EFF6FF] px-6 pt-16 pb-12 md:px-10 md:pt-24'>
-        <div className='mx-auto max-w-4xl'>
-          <div className='w-fit rounded-full bg-blue-100 px-4 py-1.5 text-blue-900'>
-            {a.badge}
+        <div className='mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-2'>
+          <div>
+            <div className='w-fit rounded-full bg-blue-100 px-4 py-1.5 text-blue-900'>
+              {a.badge}
+            </div>
+            <h1 className='mt-4 text-4xl font-bold text-balance text-gray-800 md:text-5xl'>
+              {a.title}
+            </h1>
+            <p className='mt-6 max-w-prose text-lg text-pretty text-gray-700'>
+              {a.intro}
+            </p>
+            <SmartLink
+              href='https://ghaytcharity.com/'
+              className='mt-6 inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-blue-200 bg-white px-5 font-semibold text-blue-900 hover:bg-blue-50'
+            >
+              {a.website}
+              <IconExternalLink aria-hidden='true' className='size-4' />
+            </SmartLink>
           </div>
-          <h1 className='mt-4 text-4xl font-bold text-balance text-gray-800 md:text-5xl'>
-            {a.title}
-          </h1>
-          <p className='mt-6 max-w-prose text-lg text-pretty text-gray-700'>
-            {a.intro}
-          </p>
+          <img
+            src='/team.webp'
+            srcSet='/team-528.webp 528w, /team-720.webp 720w, /team.webp 1056w'
+            sizes='(min-width: 1152px) 528px, (min-width: 768px) 45vw, calc(100vw - 48px)'
+            alt={a.imgAlt}
+            width={1056}
+            height={792}
+            fetchPriority='high'
+            className='aspect-[4/3] w-full rounded-2xl object-cover shadow-xl'
+          />
         </div>
       </section>
 
       <div className='px-6 md:px-10'>
-        <div className='mx-auto max-w-4xl space-y-16 pt-4 pb-20'>
+        <div className='mx-auto max-w-6xl space-y-16 pt-4 pb-20'>
           <section aria-labelledby='legal'>
             <h2 id='legal' className='text-2xl font-bold text-gray-800'>
               {a.legalTitle}

@@ -77,9 +77,9 @@ export default {
   costs: {
     badge: 'Où va votre don',
     title: 'Ce dont le nouveau puits a besoin',
-    text: 'Les panneaux solaires et le réservoir existent déjà au douar. Vos dons financent ce qui manque : le forage, la pompe et les tuyaux.',
+    text: 'Les panneaux solaires et le réservoir existent déjà au douar. Vos dons financent ce qui manque : le forage, la pompe et les tuyaux. Le reste va à des paniers alimentaires.',
     diagramLabel:
-      'Schéma du puits : un forage de 260 mètres jusqu’à la nappe, une pompe au fond, et des tuyaux qui mènent l’eau vers le réservoir et les panneaux solaires existants.',
+      'Schéma du puits : un forage de 260 mètres jusqu’à la nappe, une pompe au fond, et des tuyaux qui mènent l’eau vers le réservoir existant puis vers les sqayas du douar, grâce aux panneaux solaires existants.',
     depth: '260 m',
     items: {
       drilling: 'Forage du puits',
@@ -88,7 +88,11 @@ export default {
       pipes: 'Tuyaux et autres équipements',
       solar: 'Panneaux solaires',
       tank: 'Réservoir',
+      sqayas: 'Sqayas (fontaines publiques)',
+      qofaf: 'Paniers alimentaires (qoffa)',
+      qofafDetail: 'Le reste de l’objectif',
     },
+    total: 'Total',
     existing: 'Déjà en place',
     perMeter: (p) => `${p} MAD = un mètre de forage`,
     perMeterText:
@@ -184,6 +188,8 @@ export default {
     teamTitle: 'Notre équipe',
     projectsTitle: 'Projets passés',
     back: 'Retour à la campagne',
+    website: 'Visiter le site de l’association',
+    imgAlt: 'Des bénévoles de l’association lors d’une initiative',
     pending: 'Bientôt',
   },
 

@@ -126,7 +126,7 @@ export function CampaignProgress() {
 export function CampaignProgressCompact() {
   const { t, n } = useLocale()
   return (
-    <div className='mx-auto mt-10 max-w-sm'>
+    <div className='mx-auto mt-8 max-w-sm'>
       <ProgressBar
         className='h-2 overflow-hidden rounded-full bg-white/25'
         fillClassName='h-full rounded-full bg-white'

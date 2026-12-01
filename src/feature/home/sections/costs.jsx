@@ -1,5 +1,5 @@
 import { CtaAction } from '../../../components/layout/header'
-import { drillingCost, well } from '../../../data/campaign'
+import { campaign, drillingCost, well } from '../../../data/campaign'
 import { useLocale } from '../../../i18n/locale-context'
 import { cn } from '../../../utils/cn'
 import { WellDiagram } from './well-diagram'
@@ -26,6 +26,13 @@ export function Costs() {
     { n: 3, name: c.items.pipes, cost: money(well.pipesAndEquipment) },
     { n: 4, name: c.items.solar, cost: c.existing, existing: true },
     { n: 5, name: c.items.tank, cost: c.existing, existing: true },
+    { n: 6, name: c.items.sqayas, cost: c.existing, existing: true },
+  ]
+  // What's left of the goal after the well goes to food baskets (qoffa)
+  const wellCost = (pump) => drillingCost + pump + well.pipesAndEquipment
+  const qofaf = [
+    campaign.goal - wellCost(well.pump[1]),
+    campaign.goal - wellCost(well.pump[0]),
   ]
 
   return (
@@ -84,6 +91,25 @@ export function Costs() {
                 </li>
               ))}
             </ol>
+            <dl className='space-y-3 border-t border-gray-200 pt-4'>
+              <div className='flex items-center gap-4 rounded-xl bg-amber-50 p-4'>
+                <dt className='flex-1'>
+                  <span className='block font-bold text-gray-800'>
+                    {c.items.qofaf}
+                  </span>
+                  <span className='text-sm text-gray-600'>
+                    {c.items.qofafDetail}
+                  </span>
+                </dt>
+                <dd className='font-bold text-amber-900'>{`${n(qofaf[0])} – ${money(qofaf[1])}`}</dd>
+              </div>
+              <div className='flex items-center justify-between px-4 text-lg'>
+                <dt className='font-bold text-gray-800'>{c.total}</dt>
+                <dd className='font-bold text-gray-900'>
+                  {money(campaign.goal)}
+                </dd>
+              </div>
+            </dl>
 
             <div className='rounded-2xl bg-gradient-to-br from-blue-600 to-blue-800 p-6 text-white shadow-lg'>
               <p className='text-2xl font-bold'>

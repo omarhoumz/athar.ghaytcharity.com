@@ -2,6 +2,7 @@ import { IconMenu3, IconX } from '@tabler/icons-react'
 import { useRef } from 'react'
 import { useLocale } from '../../i18n/locale-context'
 import { cn } from '../../utils/cn'
+import { LangDropdown } from './lang-dropdown'
 import { LangSwitch } from './lang-switch'
 
 function useNavigation() {
@@ -76,8 +77,8 @@ export function Header() {
             </a>
           ))}
         </div>
-        <div className='flex flex-1 items-center justify-end gap-x-4'>
-          <LangSwitch className='hidden lg:flex' />
+        <div className='flex flex-1 items-center justify-end gap-x-2 sm:gap-x-4'>
+          <LangDropdown className='hidden sm:block' />
           <CtaAction className='whitespace-nowrap' />
         </div>
         <div className='flex lg:hidden'>

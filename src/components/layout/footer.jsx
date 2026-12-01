@@ -2,6 +2,7 @@ import { IconMail, IconPhone } from '@tabler/icons-react'
 import { contact } from '../../data/contact'
 import { useLocale } from '../../i18n/locale-context'
 import { ShareLinks } from '../share/share-links'
+import { SmartLink } from '../smart-link'
 import { LangSwitch } from './lang-switch'
 
 const year = new Date().getFullYear()
@@ -24,6 +25,12 @@ export function Footer() {
             <p className='mt-2 max-w-md text-sm/6 text-pretty text-gray-300'>
               {f.orgText}
             </p>
+            <SmartLink
+              href='https://ghaytcharity.com/'
+              className='mt-3 inline-block py-1 text-sm/6 font-semibold text-white hover:text-blue-200'
+            >
+              ghaytcharity.com
+            </SmartLink>
           </div>
 
           <div className='flex flex-col gap-4'>

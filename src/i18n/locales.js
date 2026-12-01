@@ -8,6 +8,7 @@ export const localeInfo = {
     prefix: '',
     og: 'ar_MA',
     label: 'العربية',
+    short: 'ع',
     number: 'en-US',
   },
   en: {
@@ -15,6 +16,7 @@ export const localeInfo = {
     prefix: '/en',
     og: 'en_US',
     label: 'English',
+    short: 'EN',
     number: 'en-US',
   },
   fr: {
@@ -22,6 +24,7 @@ export const localeInfo = {
     prefix: '/fr',
     og: 'fr_FR',
     label: 'Français',
+    short: 'FR',
     number: 'fr-FR',
   },
 }

@@ -71,9 +71,9 @@ export default {
   costs: {
     badge: 'Where your money goes',
     title: 'What the new well needs',
-    text: 'The solar panels and the water tank are already in the village. Your donations pay for what’s missing: the drilling, the pump and the pipes.',
+    text: 'The solar panels and the water tank are already in the village. Your donations pay for what’s missing: the drilling, the pump and the pipes. The rest goes to food baskets.',
     diagramLabel:
-      'Diagram of the well: a borehole 260 metres deep down to the groundwater, a pump at the bottom, and pipes carrying water to the existing tank and solar panels.',
+      'Diagram of the well: a borehole 260 metres deep down to the groundwater, a pump at the bottom, and pipes carrying water to the existing tank and on to the village sqayas, powered by the existing solar panels.',
     depth: '260 m',
     items: {
       drilling: 'Drilling the well',
@@ -82,7 +82,11 @@ export default {
       pipes: 'Pipes and other equipment',
       solar: 'Solar panels',
       tank: 'Water tank',
+      sqayas: 'Sqayas (public water fountains)',
+      qofaf: 'Food baskets (qoffa)',
+      qofafDetail: 'The rest of the goal',
     },
+    total: 'Total',
     existing: 'Already there',
     perMeter: (p) => `${p} MAD = one metre of drilling`,
     perMeterText:
@@ -177,6 +181,8 @@ export default {
     teamTitle: 'Our team',
     projectsTitle: 'Past projects',
     back: 'Back to the campaign',
+    website: 'Visit the association’s website',
+    imgAlt: 'Association volunteers during one of its initiatives',
     pending: 'Coming soon',
   },
 

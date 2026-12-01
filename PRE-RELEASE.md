@@ -22,10 +22,8 @@ points at the new site. Tick items as they land; add the commit or date.
 - [ ] **About page facts** (`/about/`, `src/feature/about/index.jsx`): legal status,
       registration number, founding date, registered office, team (names, roles,
       photos), past projects. Empty fields show "coming soon".
-- [ ] **Cost gap.** The listed costs add up to 116,000–118,000 MAD (drilling 91,000,
-      pump 5,000–7,000, pipes and equipment 20,000) against a goal of 145,000. Say what
-      covers the remaining ~27,000–29,000 (transport, contingency, fees…) so the cost
-      section can show it; it currently shows no total.
+- [x] **Cost gap.** The ~27,000–29,000 left after the well goes to food baskets
+      (qoffa); the cost section now lists them and shows the 145,000 total. 2026-12-01
 - [ ] **Translation review.** English and French were drafted by Claude: page text in
       `src/i18n/messages/en.js` and `fr.js`, video subtitles in
       `athar-videos/site-cut/narrated/build.py` (`EN`, `FR`). A fluent reader should check
