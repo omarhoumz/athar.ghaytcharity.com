@@ -76,7 +76,7 @@ test('mobile menu link closes the menu and scrolls to its section', async ({
 }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/')
-  await page.getByRole('button', { name: 'Open main menu' }).click()
+  await page.getByRole('button', { name: 'افتح القائمة' }).click()
   await page.getByRole('dialog').getByRole('link', { name: 'من نحن' }).click()
   await expect(page.getByRole('dialog')).toHaveCount(0)
   await expect(page.locator('#about')).toBeInViewport()
@@ -99,8 +99,40 @@ test('campaign video plays after tapping play', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('button', { name: 'شغّل فيديو الحملة' }).click()
   const video = page.locator('#campaign video')
+  // Generous timeout: against a deployed URL the first frame comes over the network.
   await expect
-    .poll(() => video.evaluate((v) => v.readyState >= 2 && !v.error))
+    .poll(() => video.evaluate((v) => v.readyState >= 2 && !v.error), {
+      timeout: 15_000,
+    })
     .toBe(true)
   expect(await video.evaluate((v) => Math.round(v.duration))).toBe(65)
+})
+
+test('first Tab reaches a skip link that jumps to the content', async ({
+  page,
+}) => {
+  await page.goto('/')
+  await page.keyboard.press('Tab')
+  const skip = page.getByRole('link', { name: 'انتقل إلى المحتوى' })
+  await expect(skip).toBeFocused()
+  await skip.press('Enter')
+  await expect(page).toHaveURL(/#main$/)
+})
+
+test('tap targets are at least 24px and nothing overflows at 320px', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 640 })
+  await page.goto('/')
+  const report = await page.evaluate(() => ({
+    overflow: document.documentElement.scrollWidth - window.innerWidth,
+    small: [...document.querySelectorAll('a, button')]
+      .filter((e) => {
+        const r = e.getBoundingClientRect()
+        // Visible, and not the visually hidden skip link
+        return r.width > 1 && (r.width < 24 || r.height < 24)
+      })
+      .map((e) => (e.getAttribute('aria-label') || e.textContent).trim()),
+  }))
+  expect(report).toEqual({ overflow: 0, small: [] })
 })

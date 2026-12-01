@@ -4,10 +4,7 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon-blue.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>
-      مبادرة أثر، جمعية غيث الخيرية | Athar Initiative, Ghayt Charity
-      Association
-    </title>
+    <title>قطرة تغيّر الحياة | مبادرة أثر، جمعية غيث</title>
 
     <meta
       name="description"
@@ -50,11 +47,42 @@
     <!-- LCP: hero background is a CSS image, so the browser can't discover it early on its own -->
     <link
       rel="preload"
+      href="/hero-bg-mobile.webp"
+      as="image"
+      type="image/webp"
+      fetchpriority="high"
+      media="(max-width: 767px)"
+    />
+    <link
+      rel="preload"
       href="/hero-bg.webp"
       as="image"
       type="image/webp"
       fetchpriority="high"
+      media="(min-width: 768px)"
     />
+
+    <!-- Structured data: who runs the campaign -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "NGO",
+        "name": "جمعية غيث للأعمال الاجتماعية",
+        "alternateName": [
+          "Ghayt Charity Association",
+          "مبادرة أثر",
+          "Athar Initiative"
+        ],
+        "url": "https://athar.ghaytcharity.com/",
+        "logo": "https://athar.ghaytcharity.com/logo.svg",
+        "areaServed": "Zagora, Morocco",
+        "sameAs": [
+          "https://www.facebook.com/initiative.athar",
+          "https://www.instagram.com/initiative.athar/",
+          "https://www.linkedin.com/company/initiative-athar"
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

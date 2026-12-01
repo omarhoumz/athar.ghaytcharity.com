@@ -44,3 +44,32 @@ export function CampaignProgress() {
     </div>
   )
 }
+
+// One-line version for the hero, on a dark photo background.
+export function CampaignProgressCompact() {
+  const { raised, goal } = campaign
+  const pct = Math.min(100, Math.round((raised / goal) * 100))
+
+  return (
+    <div className='mx-auto mt-10 max-w-sm'>
+      <div
+        role='progressbar'
+        aria-label='تقدم الحملة'
+        aria-valuemin={0}
+        aria-valuemax={goal}
+        aria-valuenow={raised}
+        aria-valuetext={`${pct}%`}
+        className='h-2 overflow-hidden rounded-full bg-white/25'
+      >
+        <div
+          className='h-full rounded-full bg-white'
+          style={{ width: `${pct}%` }}
+        />
+      </div>
+      <p className='mt-3 text-sm font-medium text-white'>
+        تم جمع <span className='font-bold'>{fmt(raised)}</span> درهم من أصل{' '}
+        {fmt(goal)} درهم
+      </p>
+    </div>
+  )
+}

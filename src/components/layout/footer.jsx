@@ -53,7 +53,7 @@ export function Footer() {
                 <li key={item.name}>
                   <a
                     href={item.href}
-                    className='text-sm/6 text-gray-400 hover:text-white'
+                    className='inline-block py-1 text-sm/6 text-gray-400 hover:text-white'
                   >
                     {item.name}
                   </a>

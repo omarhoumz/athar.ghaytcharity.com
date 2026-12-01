@@ -12,6 +12,8 @@ export function AboutUs() {
         <div className='aspect-square'>
           <img
             src='/team.webp'
+            srcSet='/team-528.webp 528w, /team-720.webp 720w, /team.webp 1056w'
+            sizes='(min-width: 1152px) 528px, (min-width: 768px) 45vw, calc(100vw - 48px)'
             alt=''
             width={1056}
             height={792}
@@ -43,7 +45,7 @@ export function AboutUs() {
             </blockquote>
           </div>
 
-          <h3 className='mt-6 text-lg font-semibold'>🔗 تابعوا أنشطتنا عبر:</h3>
+          <h3 className='mt-6 text-lg font-semibold'>تابعوا أنشطتنا عبر:</h3>
           <div className='mt-4 flex gap-5'>
             {navigation.follow.map((item) => (
               <SmartLink

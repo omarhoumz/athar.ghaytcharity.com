@@ -23,12 +23,14 @@ export function StatusQuo() {
             </p>
           </div>
           <p className='mt-4 text-xl font-bold text-pretty text-blue-500'>
-            الماء متوفر... لكنه بعيد. والفرصة اليوم بين أيدينا.
+            الحل واضح: بئر جديد… والفرصة اليوم بين أيدينا.
           </p>
         </div>
         <div className='aspect-square'>
           <img
             src='/water-point.webp'
+            srcSet='/water-point-528.webp 528w, /water-point-720.webp 720w, /water-point.webp 1056w'
+            sizes='(min-width: 1152px) 528px, (min-width: 768px) 45vw, calc(100vw - 48px)'
             alt='سكان القرية يملؤون قوارير الماء من السقاية'
             width={1056}
             height={1056}

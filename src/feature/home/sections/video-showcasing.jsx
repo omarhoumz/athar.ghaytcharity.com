@@ -44,6 +44,8 @@ export function VideoShowcasing() {
             <div className='relative isolate grid size-full place-items-center'>
               <img
                 src='/campaign-poster.webp'
+                srcSet='/campaign-poster-480.webp 480w, /campaign-poster.webp 720w'
+                sizes='(min-width: 640px) 384px, 320px'
                 alt=''
                 width={720}
                 height={1280}

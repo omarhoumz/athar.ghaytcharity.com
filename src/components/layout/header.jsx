@@ -7,7 +7,7 @@ import { cn } from '../../utils/cn'
 const navigation = [
   { name: 'الرئيسية', href: '#top' },
   { name: 'عن الحملة', href: '#campaign' },
-  { name: 'المشاريع', href: '#project' },
+  { name: 'المشروع', href: '#project' },
   { name: 'من نحن', href: '#about' },
   { name: 'اتصل بنا', href: '#contact' },
 ]
@@ -70,7 +70,7 @@ export function Header() {
             onClick={() => setMobileMenuOpen(true)}
             className='-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-gray-700'
           >
-            <span className='sr-only'>Open main menu</span>
+            <span className='sr-only'>افتح القائمة</span>
             <IconMenu3 aria-hidden='true' className='size-6' />
           </button>
         </div>
@@ -95,7 +95,7 @@ export function Header() {
               onClick={() => setMobileMenuOpen(false)}
               className='-m-2.5 rounded-md p-2.5 text-gray-700'
             >
-              <span className='sr-only'>Close menu</span>
+              <span className='sr-only'>أغلق القائمة</span>
               <IconX aria-hidden='true' className='size-6' />
             </button>
           </div>

@@ -5,6 +5,7 @@ import {
   IconShare,
 } from '@tabler/icons-react'
 import { CampaignProgress } from '../../../components/campaign-progress'
+import { CopyButton } from '../../../components/copy-button'
 import { useShare } from '../../../components/share/use-share'
 import { cn } from '../../../utils/cn'
 
@@ -45,22 +46,22 @@ export function Donate() {
               { value: '[رقم الحساب البنكي الكامل]', label: 'رقم الحساب:' },
               { value: '[اسم البنك]', label: 'البنك:' },
               { value: '[حسب المتوفر]', label: 'الرمز البنكي:' },
+              { value: 'حملة الآبار', label: 'سبب التحويل:' },
             ].map(({ label, value }, index) => {
               return (
                 <div
                   key={index}
-                  className='flex flex-col gap-3 rounded bg-gray-100 p-3 text-lg md:flex-row'
+                  className='flex flex-col gap-3 rounded bg-gray-100 p-3 text-lg md:flex-row md:items-center'
                 >
                   <div className='font-bold md:min-w-36'>{label}</div>
                   <div className='flex-1 text-gray-600'>{value}</div>
+                  {/* Placeholders ([...]) get no copy button until real details land */}
+                  {!value.startsWith('[') && (
+                    <CopyButton value={value} label={label.replace(':', '')} />
+                  )}
                 </div>
               )
             })}
-          </div>
-
-          <div className='rounded border border-blue-500 bg-blue-100 p-4 text-lg text-blue-900'>
-            📌 يرجى كتابة <span className='font-bold'>”حملة الآبار“</span> في
-            سبب التحويل
           </div>
         </div>
 

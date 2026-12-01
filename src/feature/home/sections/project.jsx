@@ -10,6 +10,8 @@ export function Project() {
         <div className='aspect-square'>
           <img
             src='/solar-station.webp'
+            srcSet='/solar-station-528.webp 528w, /solar-station-720.webp 720w, /solar-station.webp 1056w'
+            sizes='(min-width: 1152px) 528px, (min-width: 768px) 45vw, calc(100vw - 48px)'
             alt='محطة ضخ الماء بالطاقة الشمسية قرب موقع المشروع'
             width={1056}
             height={1056}
