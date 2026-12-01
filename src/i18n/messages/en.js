@@ -44,7 +44,7 @@ export default {
 
   status: {
     title: 'What’s happening today?',
-    text: 'In Toughza, a village in the commune of Tamezmoute (Zagora province) visited by Athar Initiative volunteers, 120 families depend on a single well with a weak flow, and the water point is far from it. In autumn and winter its pump runs only 40 minutes a day; in summer it runs 40 minutes, then stops for up to two or three days. Each family can fill only 10 five-litre jerrycans a day (50 litres), and may wait up to two or three days for its turn.',
+    text: 'In Toughza, a village in the commune of Tamezmoute (Zagora province) visited by Athar Initiative volunteers, 120 families depend on a single well with a weak flow, and the water point is far from it. In autumn and winter its pump runs only 45 minutes a day; in summer it runs 45 minutes, then stops for up to two or three days. Each family can fill only 10 five-litre jerrycans a day (50 litres), and may wait up to two or three days for its turn.',
     quote:
       '“There are dozens of jerrycans for every family, every home… they wait from one day up to two days.”',
     cite: '— An Athar Initiative volunteer during the visit (translated from Darija)',

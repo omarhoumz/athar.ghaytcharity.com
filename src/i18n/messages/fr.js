@@ -50,7 +50,7 @@ export default {
 
   status: {
     title: 'Que se passe-t-il aujourd’hui ?',
-    text: 'À Toughza, un douar de la commune de Tamezmoute (province de Zagora) visité par les bénévoles de l’Initiative Athar, 120 familles dépendent d’un seul puits au débit faible, et le point d’eau en est éloigné. En automne et en hiver, sa pompe ne fonctionne que 40 minutes par jour ; en été, 40 minutes, puis elle s’arrête jusqu’à deux ou trois jours. Chaque famille ne peut remplir que 10 bidons de 5 litres par jour (50 litres), et peut attendre jusqu’à deux ou trois jours son tour.',
+    text: 'À Toughza, un douar de la commune de Tamezmoute (province de Zagora) visité par les bénévoles de l’Initiative Athar, 120 familles dépendent d’un seul puits au débit faible, et le point d’eau en est éloigné. En automne et en hiver, sa pompe ne fonctionne que 45 minutes par jour ; en été, 45 minutes, puis elle s’arrête jusqu’à deux ou trois jours. Chaque famille ne peut remplir que 10 bidons de 5 litres par jour (50 litres), et peut attendre jusqu’à deux ou trois jours son tour.',
     quote:
       '« Il y a des dizaines de bidons pour chaque famille, chaque foyer… ils attendent d’un jour jusqu’à deux jours. »',
     cite: '— Un bénévole de l’Initiative Athar pendant la visite (traduit de la darija)',
