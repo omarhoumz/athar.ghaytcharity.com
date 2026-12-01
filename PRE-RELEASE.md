@@ -15,8 +15,8 @@ Tick items as they land; add the commit or date.
 - [ ] **Donate-section buttons.** "أرغب في دعم الحملة إعلاميا" and "أريد المساهمة بوسيلة
       أخرى" scroll to the contact details for now. Decide where each should go (e.g. a
       WhatsApp chat with a prefilled message once the phone number is right).
-- [ ] **Campaign amount.** The page asks for 300,000 MAD for one well
-      (`src/feature/home/sections/project.jsx`). Confirm the figure.
+- [x] **Campaign amount.** Goal 145,000 MAD, 90,000 raised (2026-12-01). Keep
+      `src/data/campaign.js` current until launch.
 
 ## Launch
 

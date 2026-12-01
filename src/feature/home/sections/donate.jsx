@@ -4,6 +4,7 @@ import {
   IconMessageCircle,
   IconShare,
 } from '@tabler/icons-react'
+import { CampaignProgress } from '../../../components/campaign-progress'
 import { useShare } from '../../../components/share/use-share'
 import { cn } from '../../../utils/cn'
 
@@ -29,6 +30,8 @@ export function Donate() {
             فقط إلى إرادة... وإلى دعمك.
           </p>
         </div>
+
+        <CampaignProgress />
 
         <div className='relative isolate flex w-full flex-col gap-6 overflow-clip rounded-xl bg-white p-9 shadow-md'>
           <div className='absolute start-0 top-0 h-1 w-full bg-gradient-to-r from-[#22D3EE] to-[#2563EB]'></div>
