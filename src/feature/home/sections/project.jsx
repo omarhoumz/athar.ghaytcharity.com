@@ -9,10 +9,10 @@ export function Project() {
       <div className='mx-auto grid max-w-6xl gap-4 md:grid-cols-2 md:gap-8'>
         <div className='aspect-square'>
           <img
-            src='/well.webp'
-            alt=''
-            width={528}
-            height={500}
+            src='/solar-station.webp'
+            alt='محطة ضخ الماء بالطاقة الشمسية قرب موقع المشروع'
+            width={1056}
+            height={1056}
             loading='lazy'
             decoding='async'
             className='size-full rounded-2xl object-cover shadow-xl'

@@ -24,19 +24,19 @@ export function Articles() {
               title: 'تحسين الصحة',
               description:
                 'الوصول إلى مياه نظيفة يقلّل من الأمراض المنقولة بالماء، ويحمي الأطفال والنساء من آثار الجفاف وسوء النظافة، مما يُحسّن الصحة العامة للمجتمع.',
-              image: 'https://picsum.photos/373/192.webp?random=1',
+              image: '/impact-health.webp',
             },
             {
               title: 'تعزيز التعليم',
               description:
                 'حين لا يضطر الأطفال لقضاء ساعات طويلة في جلب الماء، يمكنهم التركيز على الدراسة والتعلّم، وبناء مستقبلٍ أفضل لأنفسهم ولأسرهم.',
-              image: 'https://picsum.photos/373/192.webp?random=2',
+              image: '/impact-education.webp',
             },
             {
               title: 'تمكين المجتمع',
               description:
                 'الماء لا يروي فقط، بل يُحيي. توفيره يتيح للمجتمعات زراعة محاصيلها وتربية ماشيتها، مما يعزّز الاكتفاء الذاتي ويقوّي الاقتصاد المحلي.',
-              image: 'https://picsum.photos/373/192.webp?random=4',
+              image: '/impact-community.webp',
             },
           ].map(({ title, description, image }, index) => {
             return (

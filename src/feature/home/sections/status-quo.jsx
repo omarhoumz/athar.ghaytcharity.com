@@ -28,10 +28,10 @@ export function StatusQuo() {
         </div>
         <div className='aspect-square'>
           <img
-            src='/dry-land.webp'
-            alt=''
-            width={528}
-            height={500}
+            src='/water-point.webp'
+            alt='سكان القرية يملؤون قوارير الماء من السقاية'
+            width={1056}
+            height={1056}
             loading='lazy'
             decoding='async'
             className='size-full rounded-2xl object-cover shadow-xl'
