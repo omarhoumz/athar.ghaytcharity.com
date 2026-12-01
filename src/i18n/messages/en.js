@@ -44,7 +44,7 @@ export default {
 
   status: {
     title: 'What’s happening today?',
-    text: 'In Toughza, a village in Zagora province visited by Athar Initiative volunteers, people depend on a single well with a weak flow. Its pump runs only once a day, for forty minutes. Dozens of jerrycans line up at the water point for each family, and a family can wait a day or two for its turn.',
+    text: 'In Toughza, a village in Zagora province visited by Athar Initiative volunteers, 120 families depend on a single well with a weak flow. Its pump runs only once a day, for forty minutes. Dozens of 5-litre jerrycans line up at the water point for each family, and a family can wait a day or two for its turn.',
     quote:
       '“There are dozens of jerrycans for every family, every home… they wait from one day up to two days.”',
     cite: '— An Athar Initiative volunteer during the visit (translated from Darija)',
@@ -105,7 +105,7 @@ export default {
   donate: {
     badge: 'Donate now',
     title: 'It’s time to make a difference',
-    text: 'Every dirham you give brings us closer to the first drop of water. Help fund a new well that will end the hardship of dozens of families in Toughza. We don’t need miracles, just will… and your support.',
+    text: 'Every dirham you give brings us closer to the first drop of water. Help fund a new well that will end the hardship of 120 families in Toughza. We don’t need miracles, just will… and your support.',
     bankTitle: 'Bank transfer details',
     fields: {
       name: 'Account holder:',

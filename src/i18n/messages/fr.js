@@ -50,7 +50,7 @@ export default {
 
   status: {
     title: 'Que se passe-t-il aujourd’hui ?',
-    text: 'À Toughza, un douar de la province de Zagora visité par les bénévoles de l’Initiative Athar, les habitants dépendent d’un seul puits au débit faible. Sa pompe ne fonctionne qu’une fois par jour, pendant quarante minutes. Des dizaines de bidons s’alignent au point d’eau pour chaque famille, qui peut attendre un ou deux jours avant son tour.',
+    text: 'À Toughza, un douar de la province de Zagora visité par les bénévoles de l’Initiative Athar, 120 familles dépendent d’un seul puits au débit faible. Sa pompe ne fonctionne qu’une fois par jour, pendant quarante minutes. Des dizaines de bidons de 5 litres s’alignent au point d’eau pour chaque famille, qui peut attendre un ou deux jours avant son tour.',
     quote:
       '« Il y a des dizaines de bidons pour chaque famille, chaque foyer… ils attendent d’un jour jusqu’à deux jours. »',
     cite: '— Un bénévole de l’Initiative Athar pendant la visite (traduit de la darija)',
@@ -111,7 +111,7 @@ export default {
   donate: {
     badge: 'Faire un don',
     title: 'Le moment est venu d’agir',
-    text: 'Chaque dirham nous rapproche de la première goutte d’eau. Aidez à financer un nouveau puits qui mettra fin aux difficultés de dizaines de familles à Toughza. Pas besoin de miracles, juste de la volonté… et de votre soutien.',
+    text: 'Chaque dirham nous rapproche de la première goutte d’eau. Aidez à financer un nouveau puits qui mettra fin aux difficultés de 120 familles à Toughza. Pas besoin de miracles, juste de la volonté… et de votre soutien.',
     bankTitle: 'Coordonnées bancaires',
     fields: {
       name: 'Titulaire :',
