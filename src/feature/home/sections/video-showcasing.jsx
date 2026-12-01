@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { CtaAction } from '../../../components/layout/header'
 
 // Vertical (9:16) cut from the November site visit. The <video> mounts only
-// after a tap, so the 3.4 MB file isn't downloaded by visitors who never play it.
+// after a tap, so the ~6 MB file isn't downloaded by visitors who never play it.
 export function VideoShowcasing() {
   const [triggerPlay, setTriggerPlay] = useState(false)
 
@@ -21,9 +21,9 @@ export function VideoShowcasing() {
             شاهد الرحلة... واستشعر الحاجة
           </h2>
           <p className='max-w-prose text-lg text-pretty text-gray-600'>
-            في هذا الفيديو، تأخذنا جمعية غيث في جولة حقيقية إلى عمق المعاناة. من
-            الطريق الطويل نحو القرى، إلى الآبار التي لا تكفي… ومن صوت الواقع،
-            تولد إرادة التغيير.
+            في هذا الفيديو، يأخذنا أحد متطوعي مبادرة أثر إلى الدوار: سقاية
+            واحدة، وبئر لا يكفي، وعائلات تنتظر دورها لملء قواريرها… ومن صوت
+            الواقع، تولد إرادة التغيير.
           </p>
           <CtaAction className='mt-4 hidden px-10 py-3 text-lg font-medium md:inline-block'>
             شاهد، شارك، وتبرع الآن

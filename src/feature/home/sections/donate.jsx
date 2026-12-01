@@ -62,8 +62,10 @@ export function Donate() {
         </div>
 
         <div className='flex flex-wrap items-center justify-center gap-3 md:gap-4'>
-          <Button icon={<IconShare />}>أرغب في دعم الحملة إعلاميا</Button>
-          <Button icon={<IconHeart />} outlined>
+          <Button icon={<IconShare />} href='#contact'>
+            أرغب في دعم الحملة إعلاميا
+          </Button>
+          <Button icon={<IconHeart />} outlined href='#contact'>
             أريد المساهمة بوسيلة أخرى
           </Button>
           <Button
@@ -79,25 +81,33 @@ export function Donate() {
   )
 }
 
+// Renders a link when given href (scrolls to a section), otherwise a button.
 function Button({
   children,
   icon,
   outlined = false,
   type = 'button',
+  href,
   onClick,
 }) {
+  const className = cn(
+    'rounded-xl border-2 px-5 py-3 text-sm font-medium transition-colors duration-75 not-disabled:cursor-pointer',
+    outlined
+      ? 'border-blue-200 bg-white text-blue-900 hover:bg-blue-50'
+      : 'border-blue-600 bg-blue-600 text-white shadow-md hover:border-blue-800 hover:bg-blue-800',
+    { 'flex items-center gap-2.5 [&>svg]:size-4': !!icon },
+  )
+
+  if (href)
+    return (
+      <a href={href} className={className}>
+        {icon}
+        {children}
+      </a>
+    )
+
   return (
-    <button
-      className={cn(
-        'rounded-xl border-2 px-5 py-3 text-sm font-medium transition-colors duration-75 not-disabled:cursor-pointer',
-        outlined
-          ? 'border-blue-200 bg-white text-blue-900 hover:bg-blue-50'
-          : 'border-blue-600 bg-blue-600 text-white shadow-md hover:border-blue-800 hover:bg-blue-800',
-        { 'flex items-center gap-2.5 [&>svg]:size-4': !!icon },
-      )}
-      type={type}
-      onClick={onClick}
-    >
+    <button className={className} type={type} onClick={onClick}>
       {icon}
       {children}
     </button>

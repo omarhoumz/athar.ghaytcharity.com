@@ -7,7 +7,7 @@ import {
 export const navigation = {
   quickLinks: [
     { name: 'من نحن', href: '#about' },
-    { name: 'شارك الحملة', href: '#campaign' },
+    { name: 'شارك الحملة', href: '#share' },
     { name: 'اتصل بنا', href: '#contact' },
   ],
 

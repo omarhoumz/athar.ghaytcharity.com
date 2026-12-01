@@ -62,9 +62,9 @@ export function Footer() {
             </ul>
           </div>
 
-          <div>
+          <div id='share' className='scroll-mt-8'>
             <h2 className='text-sm/6 font-semibold text-white'>
-              ️ ساهم بنشر الحملة عبر:
+              ساهم بنشر الحملة عبر:
             </h2>
             <ShareLinks
               className='mt-6'

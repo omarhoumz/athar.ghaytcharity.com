@@ -64,7 +64,7 @@ export function Project() {
           <h3 className='mt-6 text-xl font-bold'>هدفنا؟</h3>
           <p className='mt-3 max-w-prose text-lg text-pretty text-gray-700'>
             أن نوفر للقرى المتضررة مصدرًا مستدامًا وآمنًا للماء الصالح للشرب، يغيّر
-            حياتهم من جذورها، ويمنحهم كرام العيش.
+            حياتهم من جذورها، ويمنحهم كرامة العيش.
           </p>
         </div>
       </div>

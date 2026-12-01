@@ -4,13 +4,13 @@ export function Partners() {
       <div className='mx-auto max-w-6xl space-y-12'>
         <div className='flex flex-col items-center gap-4'>
           <div className='rounded-full bg-blue-100 px-4 py-1.5 text-blue-900'>
-            شركائنا
+            شركاؤنا
           </div>
           <h2 className='text-center text-4xl font-bold text-gray-800'>
-            أصدقائنا وشركائنا
+            أصدقاؤنا وشركاؤنا
           </h2>
           <p className='max-w-2xl text-center text-lg text-pretty text-gray-600'>
-            انهم يثقون بنا
+            إنهم يثقون بنا
           </p>
         </div>
 
