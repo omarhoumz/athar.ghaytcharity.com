@@ -1,22 +1,23 @@
 import { IconCheck, IconLink } from '@tabler/icons-react'
+import { useLocale } from '../../i18n/locale-context'
 import { cn } from '../../utils/cn'
 import { SmartLink } from '../smart-link'
-import { shareTargets } from './share-data'
 import { useShare } from './use-share'
 
 export function ShareLinks({ className, itemClassName }) {
-  const { copy, copied } = useShare()
+  const { t } = useLocale()
+  const { copy, copied, targets } = useShare()
 
   return (
     <div
       className={cn('flex flex-wrap items-center gap-x-6 gap-y-4', className)}
     >
-      {shareTargets.map(({ name, href, icon: Icon }) => (
+      {targets.map(({ name, href, icon: Icon }) => (
         <SmartLink
           key={name}
           href={href}
           className={itemClassName}
-          aria-label={`شارك عبر ${name}`}
+          aria-label={t.share.via(name)}
         >
           <Icon aria-hidden='true' className='size-6' />
         </SmartLink>
@@ -25,7 +26,7 @@ export function ShareLinks({ className, itemClassName }) {
         type='button'
         onClick={copy}
         className={cn('cursor-pointer', itemClassName)}
-        aria-label='انسخ رابط الحملة'
+        aria-label={t.share.copyLink}
       >
         {copied ? (
           <IconCheck aria-hidden='true' className='size-6' />
@@ -34,7 +35,7 @@ export function ShareLinks({ className, itemClassName }) {
         )}
       </button>
       <span role='status' className='sr-only'>
-        {copied ? 'تم نسخ الرابط' : ''}
+        {copied ? t.share.linkCopied : ''}
       </span>
     </div>
   )

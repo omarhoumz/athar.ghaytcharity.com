@@ -1,15 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
-import { shareText, shareTitle, shareUrl } from './share-data'
+import { useLocale } from '../../i18n/locale-context'
+import { shareFor } from './share-data'
 
 // Native share sheet where the browser has one (mostly mobile), otherwise copy
 // the link. `copied` stays true briefly so the UI can confirm.
 export function useShare() {
+  const { locale } = useLocale()
+  const data = shareFor(locale)
   const [copied, setCopied] = useState(false)
   const timer = useRef()
   useEffect(() => () => clearTimeout(timer.current), [])
 
   async function copy() {
-    await navigator.clipboard.writeText(shareUrl)
+    await navigator.clipboard.writeText(data.url)
     setCopied(true)
     clearTimeout(timer.current)
     timer.current = setTimeout(() => setCopied(false), 2000)
@@ -19,9 +22,9 @@ export function useShare() {
     if (navigator.share) {
       try {
         await navigator.share({
-          title: shareTitle,
-          text: shareText,
-          url: shareUrl,
+          title: data.title,
+          text: data.text,
+          url: data.url,
         })
         return
       } catch (error) {
@@ -31,5 +34,5 @@ export function useShare() {
     await copy()
   }
 
-  return { share, copy, copied }
+  return { share, copy, copied, targets: data.targets }
 }

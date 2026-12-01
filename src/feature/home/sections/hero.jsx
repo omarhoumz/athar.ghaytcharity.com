@@ -1,8 +1,10 @@
 import { IconDroplet } from '@tabler/icons-react'
 import { CampaignProgressCompact } from '../../../components/campaign-progress'
 import { CtaAction } from '../../../components/layout/header'
+import { useLocale } from '../../../i18n/locale-context'
 
 export function Hero() {
+  const { t } = useLocale()
   return (
     <section
       id='top'
@@ -13,21 +15,18 @@ export function Hero() {
 
       <div className='relative mx-auto max-w-2xl py-32 sm:py-48 lg:py-56'>
         <div className='mb-8 flex justify-center'>
-          <IconDroplet className='size-20' />
+          <IconDroplet aria-hidden='true' className='size-20' />
         </div>
-
         <div className='text-center'>
           <h1 className='text-5xl font-semibold tracking-tight text-balance text-white sm:text-7xl'>
-            قطرة تغيّر الحياة
+            {t.hero.title}
           </h1>
           <p className='mt-8 text-lg font-medium text-pretty text-white sm:text-xl/8'>
-            في دوار توغزة بإقليم زاكورة، تنتظر العائلات يوماً أو يومين لملء
-            قواريرها من بئر لا يكفي. ساهم معنا في حفر بئر جديد يوفّر مصدراً دائماً
-            للماء.
+            {t.hero.text}
           </p>
           <div className='mt-10 flex items-center justify-center gap-x-6'>
             <CtaAction className='px-10 py-3 text-lg font-medium'>
-              ساهم الآن بالتبرع
+              {t.hero.cta}
             </CtaAction>
           </div>
           <CampaignProgressCompact />

@@ -1,4 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://athar.ghaytcharity.com/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://athar.ghaytcharity.com/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://athar.ghaytcharity.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://athar.ghaytcharity.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://athar.ghaytcharity.com/fr/"/>
+  </url>
+  <url>
+    <loc>https://athar.ghaytcharity.com/about/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://athar.ghaytcharity.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://athar.ghaytcharity.com/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://athar.ghaytcharity.com/fr/about/"/>
+  </url>
+  <url>
+    <loc>https://athar.ghaytcharity.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://athar.ghaytcharity.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://athar.ghaytcharity.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://athar.ghaytcharity.com/fr/"/>
+  </url>
+  <url>
+    <loc>https://athar.ghaytcharity.com/en/about/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://athar.ghaytcharity.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://athar.ghaytcharity.com/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://athar.ghaytcharity.com/fr/about/"/>
+  </url>
+  <url>
+    <loc>https://athar.ghaytcharity.com/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://athar.ghaytcharity.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://athar.ghaytcharity.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://athar.ghaytcharity.com/fr/"/>
+  </url>
+  <url>
+    <loc>https://athar.ghaytcharity.com/fr/about/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://athar.ghaytcharity.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://athar.ghaytcharity.com/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://athar.ghaytcharity.com/fr/about/"/>
+  </url>
 </urlset>

@@ -1,6 +1,27 @@
 import { IconDroplets, IconHeart, IconInfoSmall } from '@tabler/icons-react'
+import { useLocale } from '../../../i18n/locale-context'
+
+const icons = [
+  <IconDroplets
+    key='d'
+    aria-hidden='true'
+    className='size-10 rounded-full bg-blue-50 p-2 text-blue-500'
+  />,
+  <IconHeart
+    key='h'
+    aria-hidden='true'
+    className='size-10 rounded-full bg-blue-50 p-2 text-blue-500'
+  />,
+  <IconInfoSmall
+    key='i'
+    aria-hidden='true'
+    className='size-10 rounded-full bg-blue-50 p-1.5 text-blue-500'
+  />,
+]
 
 export function Project() {
+  const { t } = useLocale()
+  const p = t.project
   return (
     <section
       id='project'
@@ -12,7 +33,7 @@ export function Project() {
             src='/solar-station.webp'
             srcSet='/solar-station-528.webp 528w, /solar-station-720.webp 720w, /solar-station.webp 1056w'
             sizes='(min-width: 1152px) 528px, (min-width: 768px) 45vw, calc(100vw - 48px)'
-            alt='محطة ضخ الماء بالطاقة الشمسية قرب موقع المشروع'
+            alt={p.imgAlt}
             width={1056}
             height={1056}
             loading='lazy'
@@ -20,53 +41,26 @@ export function Project() {
             className='size-full rounded-2xl object-cover shadow-xl'
           />
         </div>
-
         <div>
-          <h2 className='text-3xl font-bold'>ما الذي نسعى لتحقيقه؟</h2>
+          <h2 className='text-3xl font-bold'>{p.title}</h2>
           <p className='mt-4 max-w-prose text-lg text-pretty text-gray-700'>
-            من خلال هذه الحملة، نسعى إلى حفر بئر عميق جديد في دوار توغزة، حتى
-            يخفّ الضغط على البئر الحالي ويصبح للسكان مصدر دائم وكافٍ للماء.
+            {p.text}
           </p>
-
-          <h3 className='mt-6 text-xl font-bold'>لماذا الآن؟</h3>
+          <h3 className='mt-6 text-xl font-bold'>{p.whyTitle}</h3>
           <ul role='list' className='mt-3 space-y-4'>
-            {[
-              {
-                label:
-                  'لأن البئر الحالي لا يكفي، والعائلات تنتظر دورها يوماً أو يومين',
-                icon: (
-                  <IconDroplets className='size-10 rounded-full bg-blue-50 p-2 text-blue-500' />
-                ),
-              },
-              {
-                label: 'لأن السكان مستعدون للمساهمة في إنجاح المشروع',
-                icon: (
-                  <IconHeart className='size-10 rounded-full bg-blue-50 p-2 text-blue-500' />
-                ),
-              },
-              {
-                label: 'لأن كل تأخير يعني استمرار المعاناة',
-                icon: (
-                  <IconInfoSmall className='size-10 rounded-full bg-blue-50 p-1.5 text-blue-500' />
-                ),
-              },
-            ].map(({ label, icon }, index) => {
-              return (
-                <li
-                  key={index}
-                  className='flex items-center gap-3 rounded-lg bg-white p-3 shadow-xs'
-                >
-                  <div>{icon}</div>
-                  <div className='text-gray-600'>{label}</div>
-                </li>
-              )
-            })}
+            {p.why.map((label, i) => (
+              <li
+                key={label}
+                className='flex items-center gap-3 rounded-lg bg-white p-3 shadow-xs'
+              >
+                <div>{icons[i]}</div>
+                <div className='text-gray-600'>{label}</div>
+              </li>
+            ))}
           </ul>
-
-          <h3 className='mt-6 text-xl font-bold'>هدفنا؟</h3>
+          <h3 className='mt-6 text-xl font-bold'>{p.goalTitle}</h3>
           <p className='mt-3 max-w-prose text-lg text-pretty text-gray-700'>
-            أن نوفر للقرى المتضررة مصدرًا مستدامًا وآمنًا للماء الصالح للشرب، يغيّر
-            حياتهم من جذورها، ويمنحهم كرامة العيش.
+            {p.goalText}
           </p>
         </div>
       </div>

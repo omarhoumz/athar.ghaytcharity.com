@@ -4,29 +4,12 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon-blue.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Replaced per locale and page by scripts/prerender.js (src/seo/head.js).
+         The dev server uses these Arabic defaults. -->
+    <!--head:start-->
     <title>قطرة تغيّر الحياة | مبادرة أثر، جمعية غيث</title>
-
-    <meta
-      name="description"
-      content="مبادرة أثر من جمعية غيث الخيرية: ساهم في حفر بئر جديد يوفّر مصدراً دائماً للماء لدوار توغزة بإقليم زاكورة."
-    />
-    <link rel="canonical" href="https://athar.ghaytcharity.com/" />
+    <!--head:end-->
     <meta name="theme-color" content="#2563eb" />
-
-    <!-- Share previews (WhatsApp, Facebook, X) -->
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="ar_MA" />
-    <meta property="og:site_name" content="جمعية غيث الخيرية" />
-    <meta property="og:title" content="قطرة تغيّر الحياة | مبادرة أثر" />
-    <meta
-      property="og:description"
-      content="مبادرة أثر من جمعية غيث الخيرية: ساهم في حفر بئر جديد يوفّر مصدراً دائماً للماء لدوار توغزة بإقليم زاكورة."
-    />
-    <meta property="og:url" content="https://athar.ghaytcharity.com/" />
-    <meta property="og:image" content="https://athar.ghaytcharity.com/og.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
 
     <!-- Fonts used above the fold; crossorigin is required or the preload is fetched twice -->
     <link
@@ -43,46 +26,6 @@
       type="font/woff2"
       crossorigin
     />
-
-    <!-- LCP: hero background is a CSS image, so the browser can't discover it early on its own -->
-    <link
-      rel="preload"
-      href="/hero-bg-mobile.webp"
-      as="image"
-      type="image/webp"
-      fetchpriority="high"
-      media="(max-width: 767px)"
-    />
-    <link
-      rel="preload"
-      href="/hero-bg.webp"
-      as="image"
-      type="image/webp"
-      fetchpriority="high"
-      media="(min-width: 768px)"
-    />
-
-    <!-- Structured data: who runs the campaign -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "NGO",
-        "name": "جمعية غيث للأعمال الاجتماعية",
-        "alternateName": [
-          "Ghayt Charity Association",
-          "مبادرة أثر",
-          "Athar Initiative"
-        ],
-        "url": "https://athar.ghaytcharity.com/",
-        "logo": "https://athar.ghaytcharity.com/logo.svg",
-        "areaServed": "Zagora, Morocco",
-        "sameAs": [
-          "https://www.facebook.com/initiative.athar",
-          "https://www.instagram.com/initiative.athar/",
-          "https://www.linkedin.com/company/initiative-athar"
-        ]
-      }
-    </script>
   </head>
   <body>
     <div id="root"></div>
