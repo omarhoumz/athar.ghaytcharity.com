@@ -94,3 +94,13 @@ test('copy-link button copies the canonical campaign URL', async ({
     'https://athar.ghaytcharity.com/',
   )
 })
+
+test('campaign video plays after tapping play', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'شغّل فيديو الحملة' }).click()
+  const video = page.locator('#campaign video')
+  await expect
+    .poll(() => video.evaluate((v) => v.readyState >= 2 && !v.error))
+    .toBe(true)
+  expect(await video.evaluate((v) => Math.round(v.duration))).toBe(32)
+})
