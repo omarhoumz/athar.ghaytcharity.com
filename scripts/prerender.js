@@ -4,14 +4,19 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
-const { render, allRoutes } = await import(pathToFileURL('dist-ssr/entry-server.js').href)
+const { render, allRoutes } = await import(
+  pathToFileURL('dist-ssr/entry-server.js').href
+)
 
 const template = readFileSync('dist/index.html', 'utf8')
 const must = (cond, msg) => {
   if (!cond) throw new Error(`prerender: ${msg}`)
 }
 must(template.includes('<div id="root"></div>'), 'no #root marker')
-must(/<!--head:start-->[\s\S]*<!--head:end-->/.test(template), 'no head markers')
+must(
+  /<!--head:start-->[\s\S]*<!--head:end-->/.test(template),
+  'no head markers',
+)
 must(template.includes('<html lang="ar" dir="rtl">'), 'unexpected <html> tag')
 
 for (const route of allRoutes) {

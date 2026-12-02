@@ -3,6 +3,8 @@ export default {
     title: 'A drop that changes lives | Athar Initiative, Ghayt Association',
     description:
       'Help drill a new well for the village of Toughza, in Zagora, Morocco, before 25 December. A campaign by the Athar Initiative of the Ghayt Association.',
+    descriptionEnded:
+      'The Athar Initiative campaign to drill a new well for the village of Toughza, in Zagora, Morocco, ended on 25 December. Thank you to everyone who gave.',
     ogTitle: 'A drop that changes lives | Athar Initiative',
     siteName: 'Ghayt Charity Association',
     aboutTitle: 'About us | Ghayt Charity Association',
@@ -37,6 +39,9 @@ export default {
     remaining: 'Still needed:',
     updated: (date) => `Last updated ${date}`,
     until: (date) => `The campaign runs until ${date}`,
+    ended: (date) =>
+      `The campaign ended on ${date}. Thank you to everyone who gave`,
+    reached: 'Goal reached, thank you!',
     daysLeft: (n) =>
       n === 0 ? 'Last day today' : n === 1 ? '1 day left' : `${n} days left`,
     donors: 'Many gifts, small and large, from people like you got us this far',
@@ -209,6 +214,8 @@ export default {
   share: {
     title: 'A drop that changes lives | Athar Initiative',
     text: 'Help drill a new well for the village of Toughza (Zagora, Morocco) before 25 December.',
+    textEnded:
+      'The campaign to drill a new well for the village of Toughza (Zagora, Morocco) ended on 25 December. Thank you to everyone who gave.',
     via: (name) => `Share on ${name}`,
     copyLink: 'Copy the campaign link',
     linkCopied: 'Link copied',

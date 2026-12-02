@@ -51,7 +51,7 @@ export function Costs() {
           </p>
         </div>
 
-        <div className='grid items-center gap-10 md:grid-cols-2'>
+        <div className='grid grid-cols-1 items-center gap-10 md:grid-cols-2'>
           <div>
             <WellDiagram
               label={c.diagramLabel}
@@ -73,7 +73,8 @@ export function Costs() {
                 <li
                   key={item.n}
                   className={cn(
-                    'flex items-center gap-4 rounded-xl p-4',
+                    // Amount drops under the label only when text is enlarged
+                    'flex flex-wrap items-center gap-x-4 gap-y-1 rounded-xl p-4',
                     item.existing ? 'bg-gray-50' : 'bg-blue-50',
                   )}
                 >
@@ -88,7 +89,7 @@ export function Costs() {
                   >
                     {item.n}
                   </span>
-                  <div className='flex-1'>
+                  <div className='min-w-0 flex-1 basis-[64px]'>
                     <p className='font-bold text-gray-800'>{item.name}</p>
                     {item.detail && (
                       <p className='text-sm text-gray-600'>{item.detail}</p>
@@ -96,7 +97,7 @@ export function Costs() {
                   </div>
                   <p
                     className={cn(
-                      'text-end font-bold',
+                      'ms-auto text-end font-bold',
                       item.existing ? 'text-gray-500' : 'text-blue-800',
                     )}
                   >
@@ -106,8 +107,8 @@ export function Costs() {
               ))}
             </ol>
             <dl className='space-y-3 border-t border-gray-200 pt-4'>
-              <div className='flex items-center gap-4 rounded-xl bg-amber-50 p-4'>
-                <dt className='flex-1'>
+              <div className='flex flex-wrap items-center gap-x-4 gap-y-1 rounded-xl bg-amber-50 p-4'>
+                <dt className='min-w-0 flex-1 basis-[64px]'>
                   <span className='block font-bold text-gray-800'>
                     {c.items.qofaf}
                   </span>
@@ -115,7 +116,7 @@ export function Costs() {
                     {c.items.qofafDetail}
                   </span>
                 </dt>
-                <dd className='font-bold text-amber-900'>{`${n(qofaf[0])} – ${money(qofaf[1])}`}</dd>
+                <dd className='ms-auto font-bold text-amber-900'>{`${n(qofaf[0])} – ${money(qofaf[1])}`}</dd>
               </div>
               <div className='flex items-center justify-between px-4 text-lg'>
                 <dt className='font-bold text-gray-800'>{c.total}</dt>

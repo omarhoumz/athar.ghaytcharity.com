@@ -2,6 +2,7 @@ import { IconCheck, IconCopy } from '@tabler/icons-react'
 import { useEffect, useRef, useState } from 'react'
 import { useLocale } from '../i18n/locale-context'
 import { cn } from '../utils/cn'
+import { copyText } from '../utils/copy-text'
 
 export function CopyButton({ value, label, className }) {
   const { t } = useLocale()
@@ -10,7 +11,7 @@ export function CopyButton({ value, label, className }) {
   useEffect(() => () => clearTimeout(timer.current), [])
 
   async function copy() {
-    await navigator.clipboard.writeText(value)
+    if (!(await copyText(value))) return
     setCopied(true)
     clearTimeout(timer.current)
     timer.current = setTimeout(() => setCopied(false), 2000)
@@ -32,7 +33,9 @@ export function CopyButton({ value, label, className }) {
         <IconCopy aria-hidden='true' className='size-4' />
       )}
       {/* Icon only on phones; the aria-label names it, and the live text still announces "copied" */}
-      <span aria-live='polite' className='max-md:sr-only'>{copied ? t.donate.copied : t.donate.copy}</span>
+      <span aria-live='polite' className='max-md:sr-only'>
+        {copied ? t.donate.copied : t.donate.copy}
+      </span>
     </button>
   )
 }

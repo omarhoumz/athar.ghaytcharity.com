@@ -1,5 +1,6 @@
 // <head> tags per locale and page. Injected by scripts/prerender.js between the
 // <!--head:start--> / <!--head:end--> markers in index.html.
+import { hasEnded } from '../data/campaign'
 import { messages } from '../i18n/messages'
 import { LOCALES, SITE, localeInfo, pathFor } from '../i18n/locales'
 
@@ -9,7 +10,14 @@ const esc = (s) =>
 export function headFor(locale, page) {
   const t = messages[locale].meta
   const title = page === 'about' ? t.aboutTitle : t.title
-  const description = page === 'about' ? t.aboutDescription : t.description
+  const ended = hasEnded()
+  const description =
+    page === 'about'
+      ? t.aboutDescription
+      : ended
+        ? t.descriptionEnded
+        : t.description
+  const ogImage = `${locale === 'ar' ? 'og' : `og-${locale}`}${ended ? '-ended' : ''}.jpg`
   const url = `${SITE}${pathFor(locale, page)}`
   const alternates = LOCALES.map(
     (l) =>
@@ -45,21 +53,21 @@ export function headFor(locale, page) {
     ...alternates,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:locale" content="${localeInfo[locale].og}" />`,
+    ...LOCALES.filter((l) => l !== locale).map(
+      (l) =>
+        `<meta property="og:locale:alternate" content="${localeInfo[l].og}" />`,
+    ),
     `<meta property="og:site_name" content="${esc(t.siteName)}" />`,
     `<meta property="og:title" content="${esc(page === 'about' ? t.aboutTitle : t.ogTitle)}" />`,
     `<meta property="og:description" content="${esc(description)}" />`,
     `<meta property="og:url" content="${url}" />`,
-    `<meta property="og:image" content="${SITE}/og.jpg" />`,
+    // Per-language image with the title baked in (scripts/og.js)
+    `<meta property="og:image" content="${SITE}/${ogImage}" />`,
+    `<meta property="og:image:alt" content="${esc(t.ogTitle)}" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<script type="application/ld+json">${JSON.stringify(ld)}</script>`,
   ]
-  if (page === 'home')
-    tags.push(
-      // LCP: the hero background is a CSS image the browser can't discover early
-      `<link rel="preload" href="/hero-bg-mobile.webp" as="image" type="image/webp" fetchpriority="high" media="(max-width: 767px)" />`,
-      `<link rel="preload" href="/hero-bg.webp" as="image" type="image/webp" fetchpriority="high" media="(min-width: 768px)" />`,
-    )
   return tags.join('\n    ')
 }

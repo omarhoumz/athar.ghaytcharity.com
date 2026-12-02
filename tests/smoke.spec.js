@@ -225,3 +225,32 @@ test('hero keeps the same height in every language, so its image does not rescal
     ).toBe(1)
   }
 })
+
+// The countdown is computed in the browser from today's date in Morocco, so a
+// frozen clock shows each state the page goes through. The visitor's own time
+// zone must not shift the day.
+for (const [now, timezoneId, expected] of [
+  ['2026-12-02T12:00:00Z', 'Africa/Casablanca', '25 December · 23 days left'],
+  ['2026-12-24T12:00:00Z', 'Africa/Casablanca', '25 December · 1 day left'],
+  // Still the 24th in New York, already the 25th in Morocco
+  ['2026-12-25T02:00:00Z', 'America/New_York', '25 December · Last day today'],
+  [
+    '2026-12-26T09:00:00Z',
+    'Africa/Casablanca',
+    'The campaign ended on 25 December. Thank you to everyone who gave',
+  ],
+]) {
+  test(`deadline line at ${now} (${timezoneId})`, async ({ browser }) => {
+    const page = await browser.newPage({ timezoneId })
+    await page.clock.setFixedTime(new Date(now))
+    await page.goto('/en/')
+    await expect(
+      page.locator('#donate p', { hasText: '25 December' }),
+    ).toHaveText(
+      expected.startsWith('The')
+        ? expected
+        : `The campaign runs until ${expected}`,
+    )
+    await page.close()
+  })
+}

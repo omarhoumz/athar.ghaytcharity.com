@@ -4,6 +4,8 @@ export default {
       'Une goutte qui change des vies | Initiative Athar, association Ghayt',
     description:
       'Aidez à creuser un nouveau puits pour le douar de Toughza, à Zagora (Maroc), avant le 25 décembre. Une campagne de l’Initiative Athar de l’association Ghayt.',
+    descriptionEnded:
+      'La campagne de l’Initiative Athar pour creuser un nouveau puits au douar de Toughza, à Zagora (Maroc), s’est terminée le 25 décembre. Merci à toutes celles et ceux qui ont donné.',
     ogTitle: 'Une goutte qui change des vies | Initiative Athar',
     siteName: 'Association caritative Ghayt',
     aboutTitle: 'Qui sommes-nous | Association caritative Ghayt',
@@ -38,6 +40,9 @@ export default {
     remaining: 'Reste à collecter :',
     updated: (date) => `Mis à jour le ${date}`,
     until: (date) => `La campagne se poursuit jusqu’au ${date}`,
+    ended: (date) =>
+      `La campagne s’est terminée le ${date}. Merci à toutes celles et ceux qui ont donné`,
+    reached: 'Objectif atteint, merci !',
     daysLeft: (n) =>
       n === 0
         ? 'Dernier jour aujourd’hui'
@@ -216,6 +221,8 @@ export default {
   share: {
     title: 'Une goutte qui change des vies | Initiative Athar',
     text: 'Aidez à creuser un nouveau puits pour le douar de Toughza (Zagora, Maroc) avant le 25 décembre.',
+    textEnded:
+      'La campagne pour creuser un nouveau puits au douar de Toughza (Zagora, Maroc) s’est terminée le 25 décembre. Merci à toutes celles et ceux qui ont donné.',
     via: (name) => `Partager sur ${name}`,
     copyLink: 'Copier le lien de la campagne',
     linkCopied: 'Lien copié',

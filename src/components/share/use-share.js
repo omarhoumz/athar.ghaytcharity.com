@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLocale } from '../../i18n/locale-context'
+import { copyText } from '../../utils/copy-text'
 import { shareFor } from './share-data'
 
 // Native share sheet where the browser has one (mostly mobile), otherwise copy
@@ -12,7 +13,7 @@ export function useShare() {
   useEffect(() => () => clearTimeout(timer.current), [])
 
   async function copy() {
-    await navigator.clipboard.writeText(data.url)
+    if (!(await copyText(data.url))) return
     setCopied(true)
     clearTimeout(timer.current)
     timer.current = setTimeout(() => setCopied(false), 2000)

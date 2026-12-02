@@ -8,21 +8,10 @@ import {
 import { CampaignProgress } from '../../../components/campaign-progress'
 import { CopyButton } from '../../../components/copy-button'
 import { useShare } from '../../../components/share/use-share'
+import { bank } from '../../../data/bank'
 import { contact } from '../../../data/contact'
 import { useLocale } from '../../../i18n/locale-context'
 import { cn } from '../../../utils/cn'
-
-// PRE-RELEASE: real values from the association. null renders a translated
-// "coming soon" and gets no copy button.
-const bank = {
-  name: 'جمعية غيث للأعمال الاجتماعية',
-  account: null,
-  bank: null,
-  code: null,
-  iban: null,
-  swift: null,
-  reference: 'حفر بئر',
-}
 
 export function Donate() {
   const { t } = useLocale()

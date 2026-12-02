@@ -29,7 +29,7 @@ export function VideoShowcasing() {
           <p className='max-w-prose text-lg text-pretty text-gray-600'>
             {v.text}
           </p>
-          <CtaAction className='mt-4 hidden px-10 py-3 text-lg font-medium md:inline-block'>
+          <CtaAction className='mt-4 hidden max-w-full px-10 py-3 text-lg font-medium md:inline-block'>
             {v.cta}
           </CtaAction>
         </div>

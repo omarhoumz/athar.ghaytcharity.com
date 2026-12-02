@@ -18,3 +18,11 @@ jobs:
       # Builds + prerenders, then fails on any broken asset, console/hydration error
       # or serious axe violation. Uses the runner's preinstalled Chrome.
       - run: yarn test
+      # Mobile Lighthouse on every page against the build the tests just made;
+      # fails under the budgets in scripts/lighthouse.js.
+      - run: |
+          yarn preview --port 4173 --strictPort &
+          for i in $(seq 30); do curl -sf http://localhost:4173 >/dev/null && break; sleep 1; done
+          node scripts/lighthouse.js
+        env:
+          CHROME_PATH: /usr/bin/google-chrome

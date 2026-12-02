@@ -22,7 +22,7 @@ export function AboutUs() {
       id='about'
       className='bg-gradient-to-b to-[#EFF6FF] px-6 py-20 md:px-10 md:py-28'
     >
-      <div className='mx-auto grid max-w-6xl gap-4 md:grid-cols-2 md:gap-8'>
+      <div className='mx-auto grid max-w-6xl grid-cols-1 gap-4 md:grid-cols-2 md:gap-8'>
         <div className='aspect-square'>
           <img
             src='/team.webp'
@@ -54,7 +54,7 @@ export function AboutUs() {
           </div>
           <a
             href={href('about')}
-            className='mt-6 inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-blue-200 bg-white px-5 font-semibold text-blue-900 hover:bg-blue-50'
+            className='mt-6 inline-flex min-h-11 max-w-full items-center gap-2 rounded-full border-2 border-blue-200 bg-white px-5 font-semibold text-blue-900 hover:bg-blue-50'
           >
             {a.more}
             <IconArrowRight

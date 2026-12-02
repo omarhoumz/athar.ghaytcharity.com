@@ -39,9 +39,13 @@ function ProgressBar({ className, fillClassName }) {
 export function Deadline({ className }) {
   const { t, locale } = useLocale()
   const days = useDaysLeft()
+  const day = formatDay(campaign.deadline, locale)
+  // Prerendered HTML says "runs until"; the browser corrects it after the end.
+  if (days !== null && days < 0)
+    return <p className={className}>{t.progress.ended(day)}</p>
   return (
     <p className={className}>
-      {t.progress.until(formatDay(campaign.deadline, locale))}
+      {t.progress.until(day)}
       {days !== null && days >= 0 && (
         <>
           {' · '}
@@ -78,11 +82,11 @@ function ManyDonors() {
             <IconDroplet className='size-3.5 text-white md:size-4' />
           </span>
         ))}
-        <span className='grid size-6 place-items-center rounded-full bg-blue-50 text-sm font-bold md:size-8 text-blue-800 ring-2 ring-white'>
+        <span className='grid size-6 place-items-center rounded-full bg-blue-50 text-sm font-bold text-blue-800 ring-2 ring-white md:size-8'>
           +
         </span>
       </div>
-      <p className='text-xs text-pretty text-gray-600 md:text-sm'>
+      <p className='min-w-0 text-xs text-pretty text-gray-600 md:text-sm'>
         {t.progress.donors}
       </p>
     </div>
@@ -99,7 +103,9 @@ export function CampaignProgress() {
       <div className='flex flex-wrap items-end justify-between gap-2'>
         <p className='text-gray-600 md:text-lg'>
           {p.raised}{' '}
-          <span className='text-2xl font-bold text-blue-700 md:text-3xl'>{n(raised)}</span>{' '}
+          <span className='text-2xl font-bold text-blue-700 md:text-3xl'>
+            {n(raised)}
+          </span>{' '}
           {t.currency}
         </p>
         <p className='text-sm text-gray-600 md:text-base'>
@@ -115,10 +121,14 @@ export function CampaignProgress() {
         <span>
           {pctOf(campaign)}% · {p.updated(formatDay(campaign.updated, locale))}
         </span>
-        <span>
-          {p.remaining} <span className='font-bold'>{n(goal - raised)}</span>{' '}
-          {t.currency}
-        </span>
+        {raised >= goal ? (
+          <span className='font-bold text-green-700'>{p.reached}</span>
+        ) : (
+          <span>
+            {p.remaining} <span className='font-bold'>{n(goal - raised)}</span>{' '}
+            {t.currency}
+          </span>
+        )}
       </div>
       <Deadline className='mt-3 rounded-lg bg-amber-50 px-3 py-1.5 text-center text-sm text-amber-900 md:mt-4 md:px-4 md:py-2 md:text-base' />
       <ManyDonors />

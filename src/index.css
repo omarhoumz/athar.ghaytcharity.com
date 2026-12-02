@@ -39,6 +39,21 @@ html {
   scroll-behavior: smooth;
 }
 
+/* A grid item can shrink below its longest word, so enlarged text wraps
+   inside its column instead of widening the page. :where keeps it overridable. */
+:where(.grid) > * {
+  min-width: 0;
+}
+
+/* A long word in a big heading (French, or enlarged text) wraps instead of
+   widening the page */
+h1,
+h2,
+h3 {
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

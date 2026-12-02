@@ -1,0 +1,30 @@
+# The page description, share text and link-preview images are chosen when the
+# site is built (hasEnded() in src/data/campaign.js). Cloudflare Workers Builds
+# deploys every push to main, so an empty commit the day after the deadline
+# switches them to the "campaign ended" versions.
+# Schedules only run from the default branch (main).
+# UNVERIFIED: GitHub documents that a GITHUB_TOKEN push starts no other
+# workflow (https://docs.github.com/en/actions/concepts/security/github_token)
+# but not whether app webhooks (Cloudflare) still fire. Run it once by hand
+# from the Actions tab after launch and check that a Cloudflare build starts.
+name: Rebuild after campaign deadline
+on:
+  schedule:
+    - cron: '0 1 26 12 *' # 26 Dec, 01:00 UTC (just after midnight in Morocco)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --allow-empty -m "Rebuild: campaign deadline passed"
+          git push origin main

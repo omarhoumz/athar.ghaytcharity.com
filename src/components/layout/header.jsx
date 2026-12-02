@@ -22,10 +22,19 @@ function Logo() {
   return (
     <a href={href('home')} className='-m-1.5 p-1.5'>
       <span className='sr-only'>{t.logo}</span>
+      {/* Phones get the arch alone, so the header keeps room for the donate
+          and menu buttons when the text is enlarged */}
+      <img
+        alt=''
+        src='/logo-mark.svg'
+        className='h-12 w-auto sm:hidden'
+        height={48}
+        width={36}
+      />
       <img
         alt=''
         src='/logo.svg'
-        className='h-12 w-auto'
+        className='hidden h-12 w-auto sm:block'
         height={48}
         width={148}
       />
@@ -54,16 +63,22 @@ export function Header() {
   const navigation = useNavigation()
   // Native <dialog>: focus trap, Escape and inert background come for free.
   const dialog = useRef(null)
-  const open = () => dialog.current?.showModal()
+  // The button also opens the dialog declaratively (commandfor/command), so the
+  // menu works before the JS has loaded on a slow connection. The JS open is
+  // only for browsers without Invoker Commands.
+  // https://developer.mozilla.org/en-US/docs/Web/API/Invoker_Commands_API
+  const open = () => {
+    if (!('command' in HTMLButtonElement.prototype)) dialog.current?.showModal()
+  }
   const close = () => dialog.current?.close()
 
   return (
     <header className='relative min-h-(--header-height) bg-white shadow'>
       <nav
         aria-label={t.nav.home}
-        className='mx-auto flex max-w-7xl items-center justify-between gap-x-6 px-6 py-4 lg:px-8'
+        className='mx-auto flex max-w-7xl items-center justify-between gap-x-[24px] px-[24px] py-4 lg:px-8'
       >
-        <div className='flex lg:flex-1'>
+        <div className='flex shrink-0 lg:flex-1'>
           <Logo />
         </div>
         <div className='hidden lg:flex lg:gap-x-6 xl:gap-x-10'>
@@ -79,11 +94,15 @@ export function Header() {
         </div>
         <div className='flex flex-1 items-center justify-end gap-x-2 sm:gap-x-4'>
           <LangDropdown className='hidden sm:block' />
-          <CtaAction className='whitespace-nowrap' />
+          {/* Fits on one line at normal text sizes; wraps rather than pushing the
+              menu button off screen when the text is enlarged */}
+          <CtaAction className='px-[24px] text-center leading-tight text-balance' />
         </div>
         <div className='flex lg:hidden'>
           <button
             type='button'
+            commandfor='site-menu'
+            command='show-modal'
             onClick={open}
             className='-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-gray-700'
           >
@@ -94,6 +113,7 @@ export function Header() {
       </nav>
 
       <dialog
+        id='site-menu'
         ref={dialog}
         aria-label={t.menu.open}
         // Click on the backdrop (the dialog element itself) closes it
@@ -105,6 +125,8 @@ export function Header() {
           <CtaAction className='ms-auto' onClick={close} />
           <button
             type='button'
+            commandfor='site-menu'
+            command='close'
             onClick={close}
             className='-m-2.5 rounded-md p-2.5 text-gray-700'
           >

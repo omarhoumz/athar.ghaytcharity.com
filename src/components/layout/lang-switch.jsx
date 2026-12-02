@@ -8,7 +8,7 @@ export function LangSwitch({ className }) {
   return (
     <nav
       aria-label={t.languages}
-      className={cn('flex items-center gap-1', className)}
+      className={cn('flex flex-wrap items-center gap-1', className)}
     >
       {LOCALES.map((l) => (
         <a
