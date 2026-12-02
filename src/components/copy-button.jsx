@@ -1,8 +1,9 @@
 import { IconCheck, IconCopy } from '@tabler/icons-react'
 import { useEffect, useRef, useState } from 'react'
 import { useLocale } from '../i18n/locale-context'
+import { cn } from '../utils/cn'
 
-export function CopyButton({ value, label }) {
+export function CopyButton({ value, label, className }) {
   const { t } = useLocale()
   const [copied, setCopied] = useState(false)
   const timer = useRef()
@@ -19,7 +20,10 @@ export function CopyButton({ value, label }) {
     <button
       type='button'
       onClick={copy}
-      className='inline-flex min-h-10 cursor-pointer items-center gap-1.5 self-start rounded-lg border border-gray-300 bg-white px-3 text-sm font-medium text-gray-700 hover:bg-gray-50 md:self-auto'
+      className={cn(
+        'inline-flex size-8 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 md:h-10 md:w-auto md:px-3',
+        className,
+      )}
       aria-label={t.donate.copyLabel(label)}
     >
       {copied ? (
@@ -27,7 +31,8 @@ export function CopyButton({ value, label }) {
       ) : (
         <IconCopy aria-hidden='true' className='size-4' />
       )}
-      <span aria-live='polite'>{copied ? t.donate.copied : t.donate.copy}</span>
+      {/* Icon only on phones; the aria-label names it, and the live text still announces "copied" */}
+      <span aria-live='polite' className='max-md:sr-only'>{copied ? t.donate.copied : t.donate.copy}</span>
     </button>
   )
 }

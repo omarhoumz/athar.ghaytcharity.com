@@ -124,7 +124,7 @@ export default {
     copyLabel: (label) => `Copy ${label}`,
     receipt: 'Send your transfer receipt on WhatsApp',
     receiptMessage:
-      'Hello, I made a transfer to the wells campaign (Toughza). Here is my receipt:',
+      'Hello, I made a transfer for the well drilling. Here is my receipt:',
     media: 'I want to support the campaign in the media',
     other: 'I want to contribute another way',
     share: 'Share the campaign with friends',

@@ -45,7 +45,9 @@ export function Deadline({ className }) {
       {days !== null && days >= 0 && (
         <>
           {' · '}
-          <span className='font-bold'>{t.progress.daysLeft(days)}</span>
+          <span className='font-bold whitespace-nowrap'>
+            {t.progress.daysLeft(days)}
+          </span>
         </>
       )}
     </p>
@@ -63,7 +65,7 @@ function ManyDonors() {
     'bg-blue-800',
   ]
   return (
-    <div className='mt-5 flex items-center gap-3 border-t border-gray-100 pt-5'>
+    <div className='mt-3 flex items-center gap-3 border-t border-gray-100 pt-3 md:mt-5 md:pt-5'>
       <div
         className='flex shrink-0 -space-x-2 rtl:space-x-reverse'
         aria-hidden='true'
@@ -71,16 +73,18 @@ function ManyDonors() {
         {tones.map((tone) => (
           <span
             key={tone}
-            className={`grid size-8 place-items-center rounded-full ring-2 ring-white ${tone}`}
+            className={`grid size-6 place-items-center rounded-full ring-2 ring-white md:size-8 ${tone}`}
           >
-            <IconDroplet className='size-4 text-white' />
+            <IconDroplet className='size-3.5 text-white md:size-4' />
           </span>
         ))}
-        <span className='grid size-8 place-items-center rounded-full bg-blue-50 text-sm font-bold text-blue-800 ring-2 ring-white'>
+        <span className='grid size-6 place-items-center rounded-full bg-blue-50 text-sm font-bold md:size-8 text-blue-800 ring-2 ring-white'>
           +
         </span>
       </div>
-      <p className='text-sm text-pretty text-gray-600'>{t.progress.donors}</p>
+      <p className='text-xs text-pretty text-gray-600 md:text-sm'>
+        {t.progress.donors}
+      </p>
     </div>
   )
 }
@@ -91,23 +95,23 @@ export function CampaignProgress() {
   const p = t.progress
 
   return (
-    <div className='rounded-xl bg-white p-6 shadow-md md:p-8'>
+    <div className='rounded-xl bg-white p-4 shadow-md md:p-8'>
       <div className='flex flex-wrap items-end justify-between gap-2'>
-        <p className='text-lg text-gray-600'>
+        <p className='text-gray-600 md:text-lg'>
           {p.raised}{' '}
-          <span className='text-3xl font-bold text-blue-700'>{n(raised)}</span>{' '}
+          <span className='text-2xl font-bold text-blue-700 md:text-3xl'>{n(raised)}</span>{' '}
           {t.currency}
         </p>
-        <p className='text-gray-600'>
+        <p className='text-sm text-gray-600 md:text-base'>
           {p.goal} <span className='font-bold text-gray-800'>{n(goal)}</span>{' '}
           {t.currency}
         </p>
       </div>
       <ProgressBar
-        className='mt-4 h-4 overflow-hidden rounded-full bg-blue-100'
+        className='mt-3 h-3 overflow-hidden rounded-full bg-blue-100 md:mt-4 md:h-4'
         fillClassName='h-full rounded-full bg-gradient-to-r from-[#2563EB] to-[#22D3EE] rtl:bg-gradient-to-l'
       />
-      <div className='mt-3 flex flex-wrap justify-between gap-2 text-sm text-gray-600'>
+      <div className='mt-2 flex flex-wrap justify-between gap-x-2 gap-y-1 text-sm text-gray-600 md:mt-3'>
         <span>
           {pctOf(campaign)}% · {p.updated(formatDay(campaign.updated, locale))}
         </span>
@@ -116,7 +120,7 @@ export function CampaignProgress() {
           {t.currency}
         </span>
       </div>
-      <Deadline className='mt-4 rounded-lg bg-amber-50 px-4 py-2 text-center text-amber-900' />
+      <Deadline className='mt-3 rounded-lg bg-amber-50 px-3 py-1.5 text-center text-sm text-amber-900 md:mt-4 md:px-4 md:py-2 md:text-base' />
       <ManyDonors />
     </div>
   )
