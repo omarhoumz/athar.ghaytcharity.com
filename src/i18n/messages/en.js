@@ -9,7 +9,7 @@ export default {
     siteName: 'Ghayt Charity Association',
     aboutTitle: 'About us | Ghayt Charity Association',
     aboutDescription:
-      'Meet the Ghayt Association for Social Work: legal status, team and past projects.',
+      'Meet the Ghayt Charity Association: legal status, team and past projects.',
   },
   skip: 'Skip to content',
   logo: 'Athar Initiative, home',
@@ -69,7 +69,7 @@ export default {
     ],
     goalTitle: 'Our goal',
     goalText:
-      'To give the affected villages a lasting, safe source of drinking water that changes their lives at the root and gives them dignity.',
+      'To give the village a lasting, safe source of drinking water that changes its people’s lives at the root and gives them dignity.',
     imgAlt: 'Solar-powered water pumping station near the project site',
   },
 
@@ -165,7 +165,7 @@ export default {
   aboutSection: {
     badge: 'About us',
     title: 'About the Ghayt Charity Association',
-    p1: 'The Ghayt Association for Social Work is a Moroccan humanitarian initiative working to improve living conditions in rural areas through lasting projects in water, health and education.',
+    p1: 'The Ghayt Charity Association is a Moroccan humanitarian initiative working to improve living conditions in rural areas through lasting projects in water, health and education.',
     p2: 'Our current campaign to drill a well in Toughza comes from our commitment to everyone’s right to clean water.',
     quote: 'Because water is life… and we believe everyone has a right to it.',
     follow: 'Follow our work:',
@@ -174,7 +174,7 @@ export default {
 
   aboutPage: {
     badge: 'About us',
-    title: 'Ghayt Association for Social Work',
+    title: 'Ghayt Charity Association',
     intro:
       'A Moroccan humanitarian initiative working to improve living conditions in rural areas through lasting projects in water, health and education.',
     legalTitle: 'Legal status',

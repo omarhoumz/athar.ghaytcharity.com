@@ -10,7 +10,7 @@ export default {
     siteName: 'Association caritative Ghayt',
     aboutTitle: 'Qui sommes-nous | Association caritative Ghayt',
     aboutDescription:
-      'Découvrez l’association Ghayt pour les œuvres sociales : statut juridique, équipe et projets passés.',
+      'Découvrez l’association caritative Ghayt : statut juridique, équipe et projets passés.',
   },
   skip: 'Aller au contenu',
   logo: 'Initiative Athar, accueil',
@@ -75,7 +75,7 @@ export default {
     ],
     goalTitle: 'Notre objectif',
     goalText:
-      'Offrir aux villages touchés une source d’eau potable durable et sûre, qui change leur vie en profondeur et leur rend leur dignité.',
+      'Offrir au douar une source d’eau potable durable et sûre, qui change la vie de ses habitants en profondeur et leur rend leur dignité.',
     imgAlt: 'Station de pompage solaire près du site du projet',
   },
 
@@ -171,7 +171,7 @@ export default {
   aboutSection: {
     badge: 'Qui sommes-nous',
     title: 'L’association caritative Ghayt',
-    p1: 'L’association Ghayt pour les œuvres sociales est une initiative humanitaire marocaine qui améliore les conditions de vie en milieu rural par des projets durables dans l’eau, la santé et l’éducation.',
+    p1: 'L’association caritative Ghayt est une initiative humanitaire marocaine qui améliore les conditions de vie en milieu rural par des projets durables dans l’eau, la santé et l’éducation.',
     p2: 'Notre campagne actuelle pour creuser un puits à Toughza naît de notre engagement pour le droit de tous à une eau propre.',
     quote:
       'Parce que l’eau, c’est la vie… et nous croyons que chacun y a droit.',
@@ -181,7 +181,7 @@ export default {
 
   aboutPage: {
     badge: 'Qui sommes-nous',
-    title: 'Association Ghayt pour les œuvres sociales',
+    title: 'Association caritative Ghayt',
     intro:
       'Une initiative humanitaire marocaine qui améliore les conditions de vie en milieu rural par des projets durables dans l’eau, la santé et l’éducation.',
     legalTitle: 'Statut juridique',

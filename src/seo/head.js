@@ -30,7 +30,8 @@ export function headFor(locale, page) {
   const ld = {
     '@context': 'https://schema.org',
     '@type': 'NGO',
-    name: 'جمعية غيث للأعمال الاجتماعية',
+    name: 'جمعية غيث الخيرية',
+    legalName: 'جمعية غيث للأعمال الاجتماعية',
     alternateName: [
       'Ghayt Charity Association',
       'مبادرة أثر',

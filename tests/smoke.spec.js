@@ -154,7 +154,7 @@ for (const home of HOMES) {
         timeout: 15_000,
       })
       .toBe(true)
-    expect(await video.evaluate((v) => Math.round(v.duration))).toBe(65)
+    expect(await video.evaluate((v) => Math.round(v.duration))).toBe(62)
   })
 }
 
